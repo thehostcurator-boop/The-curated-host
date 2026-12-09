@@ -1932,10 +1932,20 @@ maxWidth: "360px" }} />
 <div style={{ fontFamily: svgFont, fontSize: "14.5px",
 color: "rgba(255,255,255,0.75)" }}>Speaking or communications enquiry? Same channels work.</div>
 </div>
+<button onClick={() => { const el = document.getElementById("handbook-form"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+aria-label="Scroll to the handbook order form" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px",
+margin: "clamp(24px, 4vw, 36px) auto 0", padding: 0, background: "transparent", border: "none", cursor: "pointer" }}>
+<span style={{ fontFamily: svgFont, fontSize: "12px", letterSpacing: "2px", textTransform: "uppercase", color: TERRA, fontWeight: "bold", textAlign: "center" }}>
+Ordering a handbook? Fill out the form below</span>
+<span style={{ width: "38px", height: "38px", borderRadius: "50%", background: TERRA, color: WHITE, display: "flex",
+alignItems: "center", justifyContent: "center", boxShadow: "0 6px 18px rgba(160,120,42,0.3)", animation: "tchBounce 1.4s ease-in-out infinite" }}>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v16M5 13l7 7 7-7" /></svg>
+</span>
+</button>
 </div>
 </div>
 {/* Guest Handbook orders — fully separate */}
-<div style={{ padding: "clamp(48px, 7vw, 80px) clamp(20px, 8%, 10%)", background: "#3A2F22" }}>
+<div id="handbook-form" style={{ padding: "clamp(48px, 7vw, 80px) clamp(20px, 8%, 10%)", background: "#3A2F22", scrollMarginTop: "100px" }}>
 <div style={{ maxWidth: "min(860px, 100%)", margin: "0 auto" }}>
 <SectionLabel text="Ordering a guest handbook" />
 <Heading light>This form is for handbook orders only.</Heading>
@@ -2069,6 +2079,7 @@ const GLOBAL_CSS = `
 .tch-values{grid-template-columns:1fr}
 .tch-values > div:nth-child(5){width:auto}
 }
+@keyframes tchBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 .tch-reveal{opacity:0;translate:0 56px;transition:opacity .5s ease,translate .5s cubic-bezier(.16,.8,.2,1),scale .5s cubic-bezier(.16,.8,.2,1)}
 .tch-reveal[data-reveal]{translate:0 72px;scale:.95}
 .tch-reveal.tch-in{opacity:1;translate:0 0;scale:1;transition:opacity 1.3s ease var(--rd,0s),translate 1.3s cubic-bezier(.16,.8,.2,1) var(--rd,0s),scale 1.3s cubic-bezier(.16,.8,.2,1) var(--rd,0s)}
