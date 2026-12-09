@@ -1164,6 +1164,47 @@ For speaking enquiries, get in touch with details of your event, audience and to
 function MillennicastPage({ setPage }) {
 const episodes = [
 {
+number: 14,
+title: "Exploring AI's Impact on Law with Dhruva Krishna, Associate Attorney at Winston & Strawn LLP",
+date: "9 Dec 2026",
+description: "A conversation with Dhruva Krishna, associate attorney at Winston & Strawn LLP, on how AI is changing legal work, why human lawyers still matter, and advice for aspiring lawyers.",
+episodeId: "20247329",
+slug: "exploring-ai-s-impact-on-law-with-dhruva-krishna-associate-attorney-at-winston-strawn-llp",
+},
+{
+number: 12,
+title: "Leveraging Your Unique Talents & Effective Networking in the Digital Age",
+date: "9 Dec 2026",
+description: "A conversation with Russell Dalgleish, serial entrepreneur and chair of the Scottish Business Network, on his entrepreneurial start, the role of mentorship, and making the most of your unique talents.",
+episodeId: "20247321",
+slug: "leveraging-your-unique-talents-effective-networking-in-the-digital-age",
+},
+{
+number: 10,
+title: "Finding Your Purpose through Mindset and Meditation",
+date: "9 Dec 2026",
+description: "A conversation with mindset coach Hannah Manning on her path into coaching, overcoming self-doubt, and the mental blocks Millennials commonly face.",
+episodeId: "20247315",
+slug: "finding-your-purpose-through-mindset-and-meditation",
+},
+{
+number: 9,
+title: "From Founder to Successful Tech Startup CEO",
+date: "9 Dec 2026",
+description: "A conversation with Caya, co-founder and CEO of Slidebean, on his development as a founder and what growing startups need.",
+episodeId: "20247304",
+slug: "from-founder-to-successful-tech-startup-ceo",
+},
+{
+number: 8,
+title: "Business, Politics & Effective Leadership",
+date: "9 Dec 2026",
+description: "A conversation with Curt Hessler, a former Assistant Treasury Secretary and business executive, on his government and corporate career and what drives business success.",
+episodeId: "20247324",
+slug: "business-politics-effective-leadership",
+},
+{
+number: 7,
 title: "Seizing the Digital Revolution and Embracing Adversity",
 date: "23 Sep 2026",
 description: "A conversation with Bas Wakker, managing partner at Inteleads, on helping sales teams grow with the help of his own sales software, and his broader take on how businesses can put technology to work more effectively.",
@@ -1171,6 +1212,7 @@ episodeId: "19853482",
 slug: "seizing-the-digital-revolution-and-embracing-adversity",
 },
 {
+number: 6,
 title: "Building Courage Muscles and Effective Time-Management",
 date: "23 Sep 2026",
 description: "A conversation with Caroline Carter on making travel and culture a lasting priority, and practical approaches to building courage and managing time well.",
@@ -1178,11 +1220,20 @@ episodeId: "19853464",
 slug: "building-courage-muscles-and-effective-time-management",
 },
 {
+number: 5,
 title: "Building Your Professional Toolkit and Adapting to Dynamic Industries",
 date: "23 Sep 2026",
 description: "A conversation with Ameer Ibrahim, a Masayoshi Son Fellow on the Schwarzman Scholars Program at Tsinghua University, on building a strong professional toolkit and adapting to fast-changing industries.",
 episodeId: "19853457",
 slug: "building-your-professional-toolkit-and-adapting-to-dynamic-industries",
+},
+{
+number: 1,
+title: "Introducing - The Millennicast: Where Curious Minds Meet Inspiring Professionals",
+date: "9 Dec 2026",
+description: "An introduction to the show, and how it aims to help graduates and young professionals build skills by learning from expert guests.",
+episodeId: "20247578",
+slug: "introducing-the-millennicast-where-curious-minds-meet-inspiring-professionals",
 },
 ];
 return (
@@ -1199,7 +1250,7 @@ WARM, letterSpacing: "3px", textTransform: "uppercase" }}>Live</span>
 <Heading>The Millennicast.</Heading>
 <p style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "16px", color:
 TERRA, fontStyle: "italic", marginBottom: "16px" }}>
-"Where Curious Minds Meet Inspiring Professions"
+"Curious minds. Inspiring professionals. Real estate & beyond."
 </p>
 <p style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "14px", color:
 WARM, lineHeight: "1.8" }}>
@@ -1217,7 +1268,7 @@ objectFit: "cover", borderRadius: "8px", border: `1px solid ${RULE}`, display: "
 <div style={{ padding: "clamp(40px, 6vw, 80px) clamp(20px, 8%, 10%)", background: WHITE }}>
 <div style={{ maxWidth: "min(700px, 100%)", margin: "0 auto" }}>
 <SectionLabel text="Episodes" />
-<Heading>Listen now.</Heading>
+<Heading>Season 1</Heading>
 <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "32px" }}>
 {episodes.map((e, i) => (
 <div key={i} data-reveal style={{ padding: "24px 28px", background: CREAM, border: `1px solid ${RULE}`,
@@ -1227,13 +1278,20 @@ marginBottom: "14px" }}>
 <div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "15px",
 fontWeight: "bold", color: BODY }}>{e.title}</div>
 <div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "12px",
-color: WARM, fontWeight: "bold", letterSpacing: "1px", textTransform: "uppercase" }}>{e.date}</div>
+color: WARM, fontWeight: "bold", letterSpacing: "1px", textTransform: "uppercase" }}>Ep. {e.number} · {e.date}</div>
 </div>
 <p style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "13px", color:
 WARM, lineHeight: "1.8", marginBottom: "18px" }}>{e.description}</p>
 <BuzzsproutEmbed episodeId={e.episodeId} slug={e.slug} />
 </div>
 ))}
+</div>
+<div data-reveal style={{ marginTop: "56px", padding: "32px 28px", background: SAND, border: `1px solid ${RULE}`, borderRadius: "2px" }}>
+<div style={{ display: "inline-block", padding: "6px 14px", background: TERRA, color: "#FFFFFF", fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "10px", fontWeight: "bold", letterSpacing: "2px", textTransform: "uppercase", marginBottom: "18px" }}>In production</div>
+<Heading>Season 2</Heading>
+<p style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "14px", color: WARM, lineHeight: "1.8", margin: "12px 0 0" }}>
+Season 2 is currently in production, focusing on entrepreneurship, property, real estate and everything in between. Follow the show to hear it first.
+</p>
 </div>
 </div>
 </div>
@@ -1258,7 +1316,7 @@ letterSpacing: "1px", textTransform: "uppercase", color: BODY, fontWeight: "bold
 </div>
 <p style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "12px", color:
 WARM, marginTop: "16px" }}>
-More episodes coming soon — follow now so you don't miss the next one.
+Season 2 is coming soon — follow now so you don't miss the first episode.
 </p>
 </div>
 </div>
