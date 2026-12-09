@@ -182,7 +182,7 @@ return (
 );
 }
 function Nav({ page, setPage }) {
-const topLinks = ["Home", "About", "Speaking", "Millennicast"];
+const topLinks = ["Home", "About", "Millennicast", "Speaking"];
 const pmLinks = ["Property Management", "Guest Handbooks", "Interior Design"];
 const [menuOpen, setMenuOpen] = useState(false);
 const [pmOpen, setPmOpen] = useState(false);
@@ -259,8 +259,8 @@ Property Management <span style={{ fontSize: "10px" }}>{pmOpen ? "▴" : "▾"}<
 )}
 </div>
 <button onClick={() => setPage("About")} style={linkStyle(page === "About")}>About</button>
-<button onClick={() => setPage("Speaking")} style={linkStyle(page === "Speaking")}>Speaking</button>
 <button onClick={() => setPage("Millennicast")} style={linkStyle(page === "Millennicast")}>Millennicast</button>
+<button onClick={() => setPage("Speaking")} style={linkStyle(page === "Speaking")}>Speaking</button>
 <div style={{ marginLeft: "10px", marginRight: "8px" }}>
 <SearchBox setPage={setPage} mode={width >= 1200 ? "inline" : "icon"} />
 </div>
@@ -1253,7 +1253,6 @@ objectFit: "cover", borderRadius: "24px", border: `1px solid ${RULE}`, display: 
 <div style={{ maxWidth: "min(700px, 100%)", margin: "0 auto" }}>
 <SectionLabel text="Episodes" />
 <div style={{ display: "flex", flexDirection: "column", gap: "14px", marginTop: "24px" }}>
-<div>
 <button onClick={() => setS1Open(o => !o)} aria-expanded={s1Open} style={{
 width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px",
 padding: "20px 28px", borderRadius: "999px", cursor: "pointer", textAlign: "left",
@@ -1269,6 +1268,23 @@ transition: "all .25s ease", fontFamily: "'Futura','Century Gothic',sans-serif",
 background: s1Open ? "rgba(255,255,255,0.22)" : WHITE, color: s1Open ? "#FFFFFF" : TERRA, fontSize: "13px",
 transform: s1Open ? "rotate(180deg)" : "none", transition: "transform .25s ease" }}>▾</span>
 </button>
+<button onClick={() => setS2Open(o => !o)} aria-expanded={s2Open} style={{
+width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px",
+padding: "20px 28px", borderRadius: "999px", cursor: "pointer", textAlign: "left",
+background: s2Open ? TERRA : SAND, border: `1px solid ${s2Open ? TERRA : RULE}`,
+boxShadow: s2Open ? "0 8px 24px rgba(160,120,42,0.28)" : "0 2px 10px rgba(26,22,18,0.05)",
+transition: "all .25s ease", fontFamily: "'Futura','Century Gothic',sans-serif",
+}}>
+<span style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
+<span style={{ fontSize: "18px", fontWeight: "bold", color: s2Open ? "#FFFFFF" : BODY, letterSpacing: "0.5px" }}>Season 2</span>
+<span style={{ fontSize: "11px", letterSpacing: "2px", textTransform: "uppercase", color: s2Open ? "rgba(255,255,255,0.85)" : WARM }}>In production</span>
+</span>
+<span style={{ width: "34px", height: "34px", borderRadius: "50%", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center",
+background: s2Open ? "rgba(255,255,255,0.22)" : WHITE, color: s2Open ? "#FFFFFF" : TERRA, fontSize: "13px",
+transform: s2Open ? "rotate(180deg)" : "none", transition: "transform .25s ease" }}>▾</span>
+</button>
+</div>
+<div style={{ marginTop: "20px" }}>
 {s1Open && (
 <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "18px" }}>
 {episodes.map((e, i) => (
@@ -1288,23 +1304,6 @@ WARM, lineHeight: "1.8", marginBottom: "18px" }}>{e.description}</p>
 ))}
 </div>
 )}
-</div>
-<div>
-<button onClick={() => setS2Open(o => !o)} aria-expanded={s2Open} style={{
-width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px",
-padding: "20px 28px", borderRadius: "999px", cursor: "pointer", textAlign: "left",
-background: s2Open ? TERRA : SAND, border: `1px solid ${s2Open ? TERRA : RULE}`,
-boxShadow: s2Open ? "0 8px 24px rgba(160,120,42,0.28)" : "0 2px 10px rgba(26,22,18,0.05)",
-transition: "all .25s ease", fontFamily: "'Futura','Century Gothic',sans-serif",
-}}>
-<span style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
-<span style={{ fontSize: "18px", fontWeight: "bold", color: s2Open ? "#FFFFFF" : BODY, letterSpacing: "0.5px" }}>Season 2</span>
-<span style={{ fontSize: "11px", letterSpacing: "2px", textTransform: "uppercase", color: s2Open ? "rgba(255,255,255,0.85)" : WARM }}>In production</span>
-</span>
-<span style={{ width: "34px", height: "34px", borderRadius: "50%", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center",
-background: s2Open ? "rgba(255,255,255,0.22)" : WHITE, color: s2Open ? "#FFFFFF" : TERRA, fontSize: "13px",
-transform: s2Open ? "rotate(180deg)" : "none", transition: "transform .25s ease" }}>▾</span>
-</button>
 {s2Open && (
 <div style={{ marginTop: "18px", padding: "28px 30px", background: SAND, border: `1px solid ${RULE}`, borderRadius: "24px" }}>
 <p style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "14px", color: WARM, lineHeight: "1.8", margin: 0 }}>
@@ -1312,7 +1311,6 @@ Season 2 is currently in production, focusing on entrepreneurship, property, rea
 </p>
 </div>
 )}
-</div>
 </div>
 </div>
 </div>
@@ -1674,6 +1672,9 @@ return (
 "rgba(255,255,255,0.6)", lineHeight: "1.8" }}>
 Printed, bound and left on the table — not a PDF buried in a booking app.
 </p>
+<div style={{ marginTop: "28px" }}>
+<FormBtn text="Order a Handbook" setPage={setPage} />
+</div>
 </div>
 </div>
 {/* From the studio */}
