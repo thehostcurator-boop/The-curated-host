@@ -182,31 +182,26 @@ return (
 );
 }
 function Nav({ page, setPage }) {
-const topLinks = ["Home", "About"];
+const topLinks = ["Home", "About", "Speaking", "Millennicast"];
 const pmLinks = ["Property Management", "Guest Handbooks", "Interior Design"];
-const moreLinks = ["Speaking", "Millennicast"];
 const [menuOpen, setMenuOpen] = useState(false);
-const [moreOpen, setMoreOpen] = useState(false);
 const [pmOpen, setPmOpen] = useState(false);
 const isMobile = useIsMobile();
 const width = useWidth();
-const moreRef = useRef(null);
 const pmRef = useRef(null);
 useEffect(() => {
 const h = (e) => {
-if (moreRef.current && !moreRef.current.contains(e.target)) setMoreOpen(false);
 if (pmRef.current && !pmRef.current.contains(e.target)) setPmOpen(false);
 };
 window.addEventListener("mousedown", h);
 return () => window.removeEventListener("mousedown", h);
 }, []);
 const font = "'Futura','Century Gothic',sans-serif";
-const isMoreActive = moreLinks.includes(page);
 const isPmActive = pmLinks.includes(page);
 const edge = "clamp(10px, 2vw, 28px)";
 const linkStyle = (active) => ({
-padding: "10px 10px", background: "transparent", border: "none", cursor: "pointer",
-fontFamily: font, fontSize: "14px", letterSpacing: "0.6px", textTransform: "uppercase",
+padding: "10px 8px", background: "transparent", border: "none", cursor: "pointer",
+fontFamily: font, fontSize: "clamp(12px, 1.2vw, 14px)", letterSpacing: "0.6px", textTransform: "uppercase",
 color: active ? TERRA : BODY, fontWeight: active ? "bold" : "normal",
 whiteSpace: "nowrap", flexShrink: 0, display: "flex", alignItems: "center", gap: "5px",
 });
@@ -264,17 +259,8 @@ Property Management <span style={{ fontSize: "10px" }}>{pmOpen ? "▴" : "▾"}<
 )}
 </div>
 <button onClick={() => setPage("About")} style={linkStyle(page === "About")}>About</button>
-<div ref={moreRef} style={{ position: "relative", flexShrink: 0 }}>
-<button onClick={() => setMoreOpen(o => !o)} style={linkStyle(isMoreActive)}>
-More <span style={{ fontSize: "10px" }}>{moreOpen ? "▴" : "▾"}</span></button>
-{moreOpen && (
-<div style={{ ...dropStyle, right: 0, minWidth: "190px" }}>
-{moreLinks.map(l => (
-<button key={l} onClick={() => { setPage(l); setMoreOpen(false); }} style={dropItem(page === l)}>{l}</button>
-))}
-</div>
-)}
-</div>
+<button onClick={() => setPage("Speaking")} style={linkStyle(page === "Speaking")}>Speaking</button>
+<button onClick={() => setPage("Millennicast")} style={linkStyle(page === "Millennicast")}>Millennicast</button>
 <div style={{ marginLeft: "10px", marginRight: "8px" }}>
 <SearchBox setPage={setPage} mode={width >= 1200 ? "inline" : "icon"} />
 </div>
@@ -301,10 +287,6 @@ display: "flex", flexDirection: "column", maxHeight: "calc(100vh - 110px)", over
 {pmLinks.map(l => (
 <button key={l} onClick={() => { setPage(l); setMenuOpen(false); }} style={mobileItem(page === l)}>
 {l === "Property Management" ? "Overview" : l}</button>
-))}
-<div style={mobileHead}>More</div>
-{moreLinks.map(l => (
-<button key={l} onClick={() => { setPage(l); setMenuOpen(false); }} style={mobileItem(page === l)}>{l}</button>
 ))}
 </div>
 )}
@@ -1162,6 +1144,8 @@ For speaking enquiries, get in touch with details of your event, audience and to
 }
 // ── MILLENNICAST PAGE─────────────────────────────────────────────────────────
 function MillennicastPage({ setPage }) {
+const [s1Open, setS1Open] = useState(false);
+const [s2Open, setS2Open] = useState(false);
 const episodes = [
 {
 number: 14,
@@ -1250,7 +1234,7 @@ WARM, letterSpacing: "3px", textTransform: "uppercase" }}>Live</span>
 <Heading>The Millennicast.</Heading>
 <p style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "16px", color:
 TERRA, fontStyle: "italic", marginBottom: "16px" }}>
-"Curious minds. Inspiring professionals. Real estate & beyond."
+"Real estate. Entrepreneurship. Real conversations."
 </p>
 <p style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "14px", color:
 WARM, lineHeight: "1.8" }}>
@@ -1261,18 +1245,35 @@ conversations with people shaping their fields, hosted by me.
 <div style={{ flex: "0 0 auto" }}>
 <img src="https://millennicast.buzzsprout.com/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjYwNTMyNjQsInB1ciI6ImJsb2JfaWQifX0=--05cfb19fcccdaa8c3b00aa30285ede091c2bdcf4/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJqcGciLCJyZXNpemVfdG9fZmlsbCI6WzE0MDAsMTQwMCx7ImNyb3AiOiJjZW50cmUifV0sImRlZmF1bHRfdXJsIjoiaHR0cHM6Ly93d3cuYnV6enNwcm91dC5jb20vaW1hZ2VzL2FydHdvcmtzX2xhcmdlLmpwZyIsInNhdmVyIjp7InF1YWxpdHkiOjYwfSwiY29sb3Vyc3BhY2UiOiJzcmdiIn0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--2454c883dcd12a10059f243d8ea753f8b5c1613e/The%20Millennicast%20(1).jpg"
 alt="The Millennicast podcast artwork" style={{ width: "220px", height: "220px",
-objectFit: "cover", borderRadius: "8px", border: `1px solid ${RULE}`, display: "block" }} />
+objectFit: "cover", borderRadius: "24px", border: `1px solid ${RULE}`, display: "block" }} />
 </div>
 </div>
 </div>
 <div style={{ padding: "clamp(40px, 6vw, 80px) clamp(20px, 8%, 10%)", background: WHITE }}>
 <div style={{ maxWidth: "min(700px, 100%)", margin: "0 auto" }}>
 <SectionLabel text="Episodes" />
-<Heading>Season 1</Heading>
-<div style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "32px" }}>
+<div style={{ display: "flex", flexDirection: "column", gap: "14px", marginTop: "24px" }}>
+<div>
+<button onClick={() => setS1Open(o => !o)} aria-expanded={s1Open} style={{
+width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px",
+padding: "20px 28px", borderRadius: "999px", cursor: "pointer", textAlign: "left",
+background: s1Open ? TERRA : SAND, border: `1px solid ${s1Open ? TERRA : RULE}`,
+boxShadow: s1Open ? "0 8px 24px rgba(160,120,42,0.28)" : "0 2px 10px rgba(26,22,18,0.05)",
+transition: "all .25s ease", fontFamily: "'Futura','Century Gothic',sans-serif",
+}}>
+<span style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
+<span style={{ fontSize: "18px", fontWeight: "bold", color: s1Open ? "#FFFFFF" : BODY, letterSpacing: "0.5px" }}>Season 1</span>
+<span style={{ fontSize: "11px", letterSpacing: "2px", textTransform: "uppercase", color: s1Open ? "rgba(255,255,255,0.85)" : WARM }}>{episodes.length} episodes</span>
+</span>
+<span style={{ width: "34px", height: "34px", borderRadius: "50%", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center",
+background: s1Open ? "rgba(255,255,255,0.22)" : WHITE, color: s1Open ? "#FFFFFF" : TERRA, fontSize: "13px",
+transform: s1Open ? "rotate(180deg)" : "none", transition: "transform .25s ease" }}>▾</span>
+</button>
+{s1Open && (
+<div style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "18px" }}>
 {episodes.map((e, i) => (
 <div key={i} data-reveal style={{ padding: "24px 28px", background: CREAM, border: `1px solid ${RULE}`,
-borderRadius: "2px" }}>
+borderRadius: "24px" }}>
 <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "12px",
 marginBottom: "14px" }}>
 <div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "15px",
@@ -1286,12 +1287,32 @@ WARM, lineHeight: "1.8", marginBottom: "18px" }}>{e.description}</p>
 </div>
 ))}
 </div>
-<div data-reveal style={{ marginTop: "56px", padding: "32px 28px", background: SAND, border: `1px solid ${RULE}`, borderRadius: "2px" }}>
-<div style={{ display: "inline-block", padding: "6px 14px", background: TERRA, color: "#FFFFFF", fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "10px", fontWeight: "bold", letterSpacing: "2px", textTransform: "uppercase", marginBottom: "18px" }}>In production</div>
-<Heading>Season 2</Heading>
-<p style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "14px", color: WARM, lineHeight: "1.8", margin: "12px 0 0" }}>
+)}
+</div>
+<div>
+<button onClick={() => setS2Open(o => !o)} aria-expanded={s2Open} style={{
+width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px",
+padding: "20px 28px", borderRadius: "999px", cursor: "pointer", textAlign: "left",
+background: s2Open ? TERRA : SAND, border: `1px solid ${s2Open ? TERRA : RULE}`,
+boxShadow: s2Open ? "0 8px 24px rgba(160,120,42,0.28)" : "0 2px 10px rgba(26,22,18,0.05)",
+transition: "all .25s ease", fontFamily: "'Futura','Century Gothic',sans-serif",
+}}>
+<span style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
+<span style={{ fontSize: "18px", fontWeight: "bold", color: s2Open ? "#FFFFFF" : BODY, letterSpacing: "0.5px" }}>Season 2</span>
+<span style={{ fontSize: "11px", letterSpacing: "2px", textTransform: "uppercase", color: s2Open ? "rgba(255,255,255,0.85)" : WARM }}>In production</span>
+</span>
+<span style={{ width: "34px", height: "34px", borderRadius: "50%", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center",
+background: s2Open ? "rgba(255,255,255,0.22)" : WHITE, color: s2Open ? "#FFFFFF" : TERRA, fontSize: "13px",
+transform: s2Open ? "rotate(180deg)" : "none", transition: "transform .25s ease" }}>▾</span>
+</button>
+{s2Open && (
+<div style={{ marginTop: "18px", padding: "28px 30px", background: SAND, border: `1px solid ${RULE}`, borderRadius: "24px" }}>
+<p style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "14px", color: WARM, lineHeight: "1.8", margin: 0 }}>
 Season 2 is currently in production, focusing on entrepreneurship, property, real estate and everything in between. Follow the show to hear it first.
 </p>
+</div>
+)}
+</div>
 </div>
 </div>
 </div>
@@ -1307,8 +1328,8 @@ Season 2 is currently in production, focusing on entrepreneurship, property, rea
 { name: "RSS Feed", href: "https://feeds.buzzsprout.com/1463422.rss" },
 ].map((p, i) => (
 <a key={i} href={p.href} target="_blank" rel="noopener noreferrer" style={{
-padding: "14px 28px", background: SAND, border: `1px solid ${RULE}`,
-borderRadius: "2px", textDecoration: "none",
+padding: "14px 28px", background: WHITE, border: `1px solid ${RULE}`,
+borderRadius: "999px", textDecoration: "none",
 fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "12px",
 letterSpacing: "1px", textTransform: "uppercase", color: BODY, fontWeight: "bold",
 }}>{p.name} →</a>
