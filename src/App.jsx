@@ -89,7 +89,7 @@ const SEARCH_INDEX = [
 kw: "home start welcome superhost reviews thuis" },
 { title: "Property Management", page: "Property Management",
 blurb: "Airbnb co-hosting, services, pricing and where we operate",
-kw: "property management airbnb co-hosting cohosting services pricing fees commission essential full-service portfolio guest messaging revenue cleaning turnover maintenance netherlands uk europe where we operate how it works beheer verhuur vastgoed tarieven prijzen kosten schoonmaak onderhoud" },
+kw: "property management airbnb co-hosting cohosting services pricing fees commission essential full-service portfolio guest messaging revenue cleaning turnover maintenance netherlands uk europe usa us united states america where we operate how it works beheer verhuur vastgoed tarieven prijzen kosten schoonmaak onderhoud" },
 { title: "Guest Handbooks", page: "Guest Handbooks",
 blurb: "Professionally designed guest handbooks for your property",
 kw: "guest handbook handbooks welcome book house manual qr code printed gasten handboek" },
@@ -439,7 +439,14 @@ const uid = useRef("ukc" + Math.random().toString(36).slice(2, 9)).current;
 return (
 <span style={{ display: "inline-block", width: size + "px", height: size + "px", borderRadius: "50%",
 overflow: "hidden", flexShrink: 0, lineHeight: 0, boxShadow: "0 0 0 1.5px rgba(255,255,255,0.9), 0 1px 4px rgba(0,0,0,0.25)" }}>
-{type === "NL" ? (
+{type === "US" ? (
+<svg width={size} height={size} viewBox="0 0 19 10" preserveAspectRatio="xMidYMid slice" aria-label="United States flag" role="img">
+<rect width="19" height="10" fill="#FFFFFF" />
+{[0,2,4,6,8].map(i => <rect key={i} y={i} width="19" height="1" fill="#B22234" />)}
+<rect width="7.6" height="5.4" fill="#3C3B6E" />
+{[[1,1],[3,1],[5,1],[2,2],[4,2],[6,2],[1,3],[3,3],[5,3],[2,4],[4,4],[6,4]].map(([x,y],i) => <circle key={i} cx={x} cy={y} r="0.28" fill="#FFFFFF" />)}
+</svg>
+) : type === "NL" ? (
 <svg width={size} height={size} viewBox="0.5 0 2 2" preserveAspectRatio="xMidYMid slice" aria-label="Netherlands flag" role="img">
 <rect width="3" height="0.6667" fill="#AE1C28" />
 <rect y="0.6667" width="3" height="0.6667" fill="#FFFFFF" />
@@ -458,11 +465,12 @@ overflow: "hidden", flexShrink: 0, lineHeight: 0, boxShadow: "0 0 0 1.5px rgba(2
 </span>
 );
 }
-function FlagPair({ size = 22 }) {
+function FlagPair({ size = 22, us = false }) {
 return (
 <span style={{ display: "inline-flex", alignItems: "center", flexShrink: 0 }}>
 <Flag type="NL" size={size} />
 <span style={{ marginLeft: -Math.round(size * 0.28) + "px", display: "inline-flex" }}><Flag type="UK" size={size} /></span>
+{us && <span style={{ marginLeft: -Math.round(size * 0.28) + "px", display: "inline-flex" }}><Flag type="US" size={size} /></span>}
 </span>
 );
 }
@@ -478,7 +486,7 @@ background: dark ? "rgba(255,255,255,0.06)" : WHITE,
 border: dark ? "1px solid rgba(255,255,255,0.12)" : `1px solid ${RULE}`,
 borderRadius: "999px", width: full ? "100%" : undefined,
 }}>
-<FlagPair size={sub ? 28 : 22} />
+<FlagPair size={sub ? 28 : 22} us={/U\.S\./.test(label)} />
 <div style={{ textAlign: sub ? "left" : undefined }}>
 <div style={{ fontFamily: font, fontSize: sub ? "14px" : "11px", fontWeight: "bold",
 letterSpacing: sub ? "0.3px" : "1.5px", textTransform: sub ? undefined : "uppercase",
@@ -610,7 +618,7 @@ Your property,
 The Curated Host manages short and long-term rental properties for Airbnb hosts —
 guest messaging, pricing and revenue management, cleaning and turnover coordination,
 and maintenance coordination — run by an Airbnb Superhost already managing properties
-across the Netherlands & UK.
+across the Netherlands & UK, with remote support for hosts in the U.S.
 </p>
 <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "center" }}>
 <FormBtn text="Get a Free Property Assessment" setPage={setPage} trackConversion />
@@ -651,7 +659,7 @@ marginTop: "4px" }}>Airbnb Status</div>
 </div>
 </div>
 <div style={{ marginTop: "12px" }}>
-<RegionBadge variant="dark" full label="Netherlands & UK" sub="Where we operate" />
+<RegionBadge variant="dark" full label="Netherlands, UK & U.S." sub="Where we operate" />
 </div>
 </div>
 </div>
@@ -748,7 +756,7 @@ return (
 Property Management &amp; Guest Experience
 </p>
 <div style={{ marginTop: "24px" }}>
-<RegionBadge variant="dark" label="Netherlands & UK" />
+<RegionBadge variant="dark" label="Netherlands, UK & U.S." />
 </div>
 </div>
 </div>
@@ -1314,7 +1322,7 @@ color: WARM, letterSpacing: "0.5px" }}>{s.label}</div>
 ))}
 </div>
 <div style={{ marginBottom: "32px" }}>
-<RegionBadge variant="light" label="Operating in the Netherlands & UK" />
+<RegionBadge variant="light" label="Operating in the Netherlands, UK & U.S." />
 </div>
 </div>
 </div>
@@ -1401,13 +1409,13 @@ fontWeight: "bold", color: WHITE, marginBottom: "8px" }}>{s.title}</div>
 <div style={{ padding: "clamp(40px, 6vw, 80px) clamp(20px, 8%, 10%)", background: SAND }}>
 <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
 <SectionLabel text="Where we operate" />
-<Heading>Hands-on in the Netherlands &amp; UK, reach across Europe.</Heading>
+<Heading>Hands-on in the Netherlands &amp; UK, reach across Europe and the U.S.</Heading>
 <p style={{ fontFamily: svgFont, fontSize: "13px", color:
 WARM, lineHeight: "1.8", marginBottom: "8px", maxWidth: "640px" }}>
 Personal. Responsive. Present.
 </p>
 <div style={{ display: "flex", gap: "20px", flexWrap: "wrap", marginTop: "24px" }}>
-<div data-reveal style={{ flex: "1 1 280px", padding: "28px", background: WHITE, borderRadius: "16px",
+<div data-reveal style={{ flex: "1 1 220px", padding: "28px", background: WHITE, borderRadius: "16px",
 boxShadow: "0 2px 20px rgba(0,0,0,0.05)", border: `2px solid ${TERRA}` }}>
 <div style={{ fontFamily: svgFont, fontSize: "10px",
 letterSpacing: "2px", textTransform: "uppercase", color: TERRA, fontWeight: "bold",
@@ -1420,13 +1428,26 @@ fontWeight: "bold", color: BODY }}>The Netherlands &amp; UK</div>
 <div style={{ fontFamily: svgFont, fontSize: "13px", color:
 WARM, lineHeight: "1.6" }}>Full hands-on management with regular in-person attention.</div>
 </div>
-<div data-reveal style={{ flex: "1 1 280px", padding: "28px", background: WHITE, borderRadius: "16px",
+<div data-reveal style={{ flex: "1 1 220px", padding: "28px", background: WHITE, borderRadius: "16px",
 boxShadow: "0 2px 20px rgba(0,0,0,0.05)" }}>
 <div style={{ fontFamily: svgFont, fontSize: "10px",
 letterSpacing: "2px", textTransform: "uppercase", color: WARM, fontWeight: "bold",
 marginBottom: "10px" }}>Also Available</div>
 <div style={{ fontFamily: svgFont, fontSize: "18px",
 fontWeight: "bold", color: BODY, marginBottom: "10px" }}>Europe-wide</div>
+<div style={{ fontFamily: svgFont, fontSize: "13px", color:
+WARM, lineHeight: "1.6" }}>Messaging and pricing, delivered remotely. Get in touch to discuss your property.</div>
+</div>
+<div data-reveal style={{ flex: "1 1 220px", padding: "28px", background: WHITE, borderRadius: "16px",
+boxShadow: "0 2px 20px rgba(0,0,0,0.05)" }}>
+<div style={{ fontFamily: svgFont, fontSize: "10px",
+letterSpacing: "2px", textTransform: "uppercase", color: WARM, fontWeight: "bold",
+marginBottom: "10px" }}>Also Available</div>
+<div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "10px" }}>
+<Flag type="US" size={26} />
+<div style={{ fontFamily: svgFont, fontSize: "18px",
+fontWeight: "bold", color: BODY }}>United States</div>
+</div>
 <div style={{ fontFamily: svgFont, fontSize: "13px", color:
 WARM, lineHeight: "1.6" }}>Messaging and pricing, delivered remotely. Get in touch to discuss your property.</div>
 </div>
@@ -1965,7 +1986,7 @@ Property management for Airbnb hosts, built on one belief: how you host people
 defines the experience they take away.
 </p>
 <div style={{ marginTop: "20px" }}>
-<RegionBadge variant="dark" label="Netherlands & UK" />
+<RegionBadge variant="dark" label="Netherlands, UK & U.S." />
 </div>
 </div>
 <div style={{ flex: "0 1 160px" }}>
@@ -2034,7 +2055,7 @@ England and Wales, company number 17431364.</div>
 </div>
 
 <div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "10px", color:
-"rgba(255,255,255,0.25)", letterSpacing: "1px" }}>Property Management · Speaking · Europe-Wide</div>
+"rgba(255,255,255,0.25)", letterSpacing: "1px" }}>Property Management · Speaking · Europe & U.S.</div>
 </div>
 </footer>
 );
