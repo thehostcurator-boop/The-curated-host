@@ -636,7 +636,7 @@ color: "rgba(255,255,255,0.7)",
 <div style={{ flex: 1, padding: "16px 20px", background: "rgba(255,255,255,0.06)",
 border: "1px solid rgba(255,255,255,0.12)", borderRadius: "2px", textAlign: "center" }}>
 <div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "24px",
-fontWeight: "bold", color: TERRA }}>66+</div>
+fontWeight: "bold", color: TERRA }}>100+</div>
 <div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "10px",
 color: "rgba(255,255,255,0.5)", letterSpacing: "1px", textTransform: "uppercase",
 marginTop: "4px" }}>5-Star Reviews, Managed Portfolio</div>
@@ -1300,7 +1300,7 @@ investment and less from their to-do list.
 <div style={{ display: "flex", gap: "24px", flexWrap: "wrap", marginBottom: "18px" }}>
 {[
 { stat: "Superhost", label: "Airbnb Status" },
-{ stat: "66+", label: "5-Star Reviews" },
+{ stat: "100+", label: "5-Star Reviews" },
 ].map((s, i) => (
 <div key={i} data-fade style={{ display: "flex", alignItems: "center", gap: "10px" }}>
 {i > 0 && <div style={{ width: "1px", height: "28px", background: RULE, marginRight: "6px" }} />}
