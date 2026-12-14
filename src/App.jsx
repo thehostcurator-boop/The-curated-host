@@ -596,17 +596,15 @@ return (
 overflow: "hidden" }}>
 <img src={IMG_BOURNEMOUTH_HUTS_BANNER} alt="Beach huts on the UK coast"
 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-<div style={{ position: "absolute", left: 0, right: 0, bottom: "clamp(10px, 2vw, 22px)", display: "flex", justifyContent: "center", padding: "0 14px" }}>
-<button onClick={() => setPage("Book Direct")} style={{
-display: "flex", alignItems: "center", gap: "clamp(8px, 1.4vw, 16px)", padding: "7px 7px 7px clamp(14px, 2vw, 26px)",
-background: "rgba(255,255,255,0.96)", border: "none", borderRadius: "999px", cursor: "pointer",
-boxShadow: "0 8px 30px rgba(26,22,18,0.28)", maxWidth: "100%" }}>
-<span style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "clamp(11px, 1.5vw, 14px)", color: BODY, letterSpacing: "0.3px", textAlign: "left" }}>
-Looking for a place to stay?</span>
-<span style={{ padding: "clamp(9px, 1.2vw, 12px) clamp(14px, 2vw, 24px)", background: TERRA, color: WHITE, borderRadius: "999px", whiteSpace: "nowrap",
-fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "clamp(10px, 1.2vw, 12px)", letterSpacing: "1.5px", textTransform: "uppercase", fontWeight: "bold" }}>Book direct →</span>
-</button>
 </div>
+{/* Book direct band */}
+<div style={{ background: CREAM, borderBottom: `1px solid ${RULE}`, padding: "clamp(14px, 2vw, 20px) clamp(16px, 4%, 40px)",
+display: "flex", alignItems: "center", justifyContent: "center", gap: "clamp(10px, 2vw, 24px)", flexWrap: "wrap", textAlign: "center" }}>
+<span style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "clamp(12px, 1.4vw, 14px)", color: BODY, letterSpacing: "0.3px" }}>
+<span style={{ color: TERRA, fontWeight: "bold", letterSpacing: "2px", textTransform: "uppercase", fontSize: "11px", marginRight: "12px" }}>Book Direct</span>
+Stay in one of our own homes, with the host.</span>
+<button className="tch-pillbtn" onClick={() => setPage("Book Direct")} style={{ padding: "10px 24px", background: TERRA, border: "none", cursor: "pointer",
+fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "11px", letterSpacing: "1.5px", textTransform: "uppercase", color: WHITE, fontWeight: "bold", whiteSpace: "nowrap" }}>Check availability →</button>
 </div>
 {/* Hero */}
 <div style={{
@@ -2363,6 +2361,7 @@ const GLOBAL_CSS = `
 .tch-values > div:nth-child(5){width:auto}
 }
 @keyframes tchBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.tch-pillbtn{border-radius:999px}
 .tch-reveal{opacity:0;translate:0 56px;transition:opacity .5s ease,translate .5s cubic-bezier(.16,.8,.2,1),scale .5s cubic-bezier(.16,.8,.2,1)}
 .tch-reveal[data-reveal]{translate:0 72px;scale:.95}
 .tch-reveal.tch-in{opacity:1;translate:0 0;scale:1;transition:opacity 1.3s ease var(--rd,0s),translate 1.3s cubic-bezier(.16,.8,.2,1) var(--rd,0s),scale 1.3s cubic-bezier(.16,.8,.2,1) var(--rd,0s)}
