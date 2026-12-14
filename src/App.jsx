@@ -257,7 +257,7 @@ flexDirection: "column", gap: "6px", padding: "10px",
 ) : (
 <div style={{ display: "flex", gap: "2px", alignItems: "center", flexWrap: "nowrap" }}>
 {mainLinks.map(l => (
-<button key={l} onClick={() => setPage(l)} style={linkStyle(page === l)}>{l}</button>
+<button key={l} onClick={() => setPage(l)} style={linkStyle(page === l || (l === "Book Direct" && page.indexOf("Stay:") === 0))}>{l}</button>
 ))}
 <div ref={pmRef} style={{ position: "relative", flexShrink: 0 }}>
 <button onClick={() => setPmOpen(o => !o)} style={linkStyle(isPmActive)}>
@@ -930,67 +930,139 @@ style={{ width: "100%", maxWidth: "100%", height: height + "px", border: "none",
 />
 );
 }
-function BookDirectPage({ setPage }) {
-const f = "'Futura','Century Gothic',sans-serif";
-const props = [
+const STAY_BASE = "https://assets.hospitable.com/property_images/";
+const mkPhotos = (pid, items) => items.map(x => ({ u: STAY_BASE + pid + "/" + (Array.isArray(x) ? x[0] : x) + ".jpg", c: Array.isArray(x) ? x[1] : "" }));
+const STAYS = [
 {
 id: "2572319",
 name: "Cozy Maisonette by the Sea",
 area: "Boscombe, Bournemouth",
-image: "https://assets.hospitable.com/property_images/2572319/3q12zC5tnYrMjIVfCNZ6WuolqBs4oLEQGlqo7WO5.jpg",
+tagline: "Beach, pier and surf reef close by",
 blurb: "A homely two-floor maisonette in a converted Victorian house, with its own entrance, a private outside area and a parking space. Miles of sandy beach, the surf reef and the pier are close by.",
-facts: ["Sleeps 3", "1 bedroom · king bed", "Private parking", "Fast fibre WiFi", "Check-in 3pm · out 11am"],
+facts: ["Sleeps 3", "1 bedroom · king bed", "Private parking", "Fast fibre WiFi"],
+checkin: "3pm", checkout: "11am",
+about: [
+"The Maisonette is a ground and first floor home within a converted Victorian house. The kitchen and living room are downstairs, with the bathroom and bedroom upstairs. The private entrance sits on the west-facing side of the building, with a small sitting area outside.",
+"It has been refurbished to feel warm and cosy, and suits solo travellers, couples, or three guests including young children. There is a king-size bed in the bedroom and a comfortable foldable pouffe bed in the living room.",
+"The kitchen has everything you need: hob, microwave, kettle, toaster, fridge-freezer, coffee machine and dishwasher. The bathroom has a bath with an overhead shower, and the bedroom has a workstation with an extra screen if you need it.",
+"It is a quiet neighbourhood with easy walking routes to the beach and buses into the city centre. There is a private parking space at the back of the property, and a guest space too. Super-fast fibre WiFi is installed.",
+],
+amenities: ["Private entrance", "Private parking", "Fast fibre WiFi", "Fully equipped kitchen", "Dishwasher", "Coffee machine", "Washing machine", "Bath with overhead shower", "Heating", "TV", "Workspace with extra screen", "Patio and outdoor seating", "BBQ area", "Beach access", "High chair and cot", "Hair dryer and iron", "Bed linen provided", "Smoke and CO alarms", "Fire extinguisher", "First-aid kit"],
+rules: ["No smoking", "No pets", "No events", "Children and infants welcome"],
+photos: mkPhotos("2572319", [
+"3q12zC5tnYrMjIVfCNZ6WuolqBs4oLEQGlqo7WO5","PiUqzhJEoO2WzLiaWPrvCzaRSyl0B15tEr912Bl8","41unkUWqwZwl6ubSYHDJ5Z8Rd1ooZV3oAZD6f4EQ","gKbHkM4OPEYrIFu63uTbdKalF4b6XgL0oaifEyex","tZzdMWM91LMaUO2LEBLX4ZmU2tMrf2Wsj67uvj66","B4UQTNS31wLewBj0v511FPNP9ZYSvO1rNwjOIeBt","choFUF7bdlX9Yr2iG0n6iUD3LUZZvyd4YAaBkOBt","NCShxtCDEOcDWhPGbcgEaAtNDlxf52PFNlA0qfoo","Yhl7g4fVmrLkFBy2bcTLNmefV7lVppXK9ormllv4","mrpOO2xrVcrbMUbaxAZcyfm0a3ZmefZo6f7KZjTL","TDxD68ICUqeUViVV45AInGiTodKJQYSccMoT5b6X","10LNbFUDN3c76nGl0zejMXhpJtQ43UUCxdXAoQVR","0GOFk2cA6mQwZ8M335JD5oyDDpoEGJg4Wjk5FIIc","Mq6ooiQWTK09DnRNNjDMwqffkn2103lYonvNFUD1","hdCiFS52w3CC38tPlzL9FYi98ncxkSjgOvE0XTo8","my6tJbCXTaOSXmcWkicnRRRFU2oYmG4cbz12oAjk",
+["oyoHtNyBz4RRAGoRmmUzHqS5oQhswnB7GCkOphJJ","The beaches of Bournemouth bring the coast to life in summer."],
+["ZdirOrImmGCdjn4Gih8YfpPfGl2zCfxhnE1cm6K6","The iconic Boscombe Pier, a 7-minute walk from the Maisonette."],
+["7bZqm4QyqdVdkDE6SRbqwIEDiW5ZnIOSVgDJdcdc","Boscanova, just around the corner, for brunch and coffee on the terrace."],
+]),
 },
 {
 id: "2572320",
 name: "Victorian Retreat, Alum Chine",
 area: "Alum Chine, Bournemouth",
-image: "https://assets.hospitable.com/property_images/2572320/JleMCPYsAxA6HtSKViY8BLZHhYWMAWt32UvQ55td.jpg",
+tagline: "Private woodland path to the beach",
 blurb: "A peaceful ground-floor apartment in a restored Victorian house, with high ceilings, a quiet garden and a private woodland path down to the sandy beach, about five minutes away on foot.",
-facts: ["Sleeps 3", "1 bedroom · super king bed", "Off-road parking", "Private garden", "Check-in 3pm · out 10am"],
+facts: ["Sleeps 3", "1 bedroom · super king bed", "Off-road parking", "Private garden"],
+checkin: "3pm", checkout: "10am",
+about: [
+"A ground-floor apartment in a beautifully restored period house, with high ceilings that give it a feeling of space and calm. It sits in the sought-after Middle and Alum Chine area, with direct access from the garden to a woodland path that leads gently down to the sandy beach, about five minutes on foot.",
+"Bournemouth Pier is a 15-minute walk and the town centre about 20 minutes, with shops, theatres, a cinema, restaurants and bars. Beachside cafés are close by, and Westbourne has boutique shops and a lively food and drink scene.",
+"The flat has one bright, contemporary bedroom with a super king bed and a Smart TV. The bed can be split into two single beds on request. The lounge has a good-quality double sofa bed for one or two more guests, and a 55-inch Smart TV.",
+"The kitchen has a gas hob, electric oven, dishwasher, washing machine, fridge-freezer and microwave. The bathroom has a bath and shower. One allocated off-road parking space comes with the apartment.",
+],
+amenities: ["Private garden", "Woodland path to the beach", "Off-road parking", "WiFi", "Fully equipped kitchen", "Dishwasher", "Washing machine", "Nespresso machine", "Bath and shower", "55-inch Smart TV", "Heating", "Workspace", "BBQ area and outdoor dining", "High chair and cot", "Hair dryer and iron", "Bed linen provided", "Smoke and CO alarms", "First-aid kit"],
+rules: ["No smoking", "No pets", "No events"],
+photos: mkPhotos("2572320", [
+"JleMCPYsAxA6HtSKViY8BLZHhYWMAWt32UvQ55td","PYHNtI2ueoCw7ZD2ETJncwKQfInpQG6xpxjkQglH","wOPTdrHUv8adsd8zoKmpb8VpY2QDOurYYootJvV5","vuGqPpoLONFkgbqsINiMWE3BcrLdaDGIENjcAqqe","VpPyzwPpKXJiYgcpZDWyfnNjhWtwysa0UzexPHjV","wa7S3pmcDz4xkGkzPiZ9uBsvv8rCBJooaoyoSN3O","DrtzJCZivlRb3ayrgrdrmGaVQDohBuYdPzXUF6SP","G0Leyh0s1al7lG5J4V1uVqfIB4LDWN9yVhPeg79V","aKUWLCLwgUQ8NQudk2w8CHaGXfxw0eIoFrgnjAt6","AmUBPjnl8UVfXOaBHhVGkWHpR5wFFTWeJLQ6yV6W","yMW2ZwLG61pCkF5IqBnq8aoUWU0Rcz5YAWe9PBYy","00k8Oayv34erPOqtKrMjJS4z7oxfu6Myk1ZZq7qH","Wu7tiuVteEsnwoPMvAkYVTbbR6baIJ7gDOf0QOCw","JXrvuFktdTgjSkGySCW5dMdKlT7uuCWQdTd18f6D","Oq48QDpOE9d8vNnO14NDsP9rXq1KwUPFqD5ZLcRX","t0hrOhrrTpn5x180j8dsZmMvn6KBiAxjrpmSNEsm","XtPFSp7t2hAKxCJ5muy3jU5XTGYi2NMyhOUkukIa","8SsbPcxLztvWPVw892kf9TS60SlxhF0yRB7Pp2Lr","oKsmNzPBXeHwZoz9Bxa6ZfFwMCUyEDy00JcoteEM","v1EbksnyhaIA6I4nA3eJssZC4YXIFckWqZc0uvEi","FrLv3LghRgFJ5u52UZX4i1MPYchxQO4boZkVpeQI","TV0UnLsi2uui8zzOKBDtEjgpdOqkRaQRqRYr6YoX",
+]),
 },
 ];
+
+function PhotoCarousel({ photos, onOpen, aspect, radius, compact }) {
+const [bad, setBad] = useState({});
+const [i, setI] = useState(0);
+const touch = useRef(null);
+const list = photos.filter((_, k) => !bad[k]);
+const n = list.length;
+const cur = n ? list[((i % n) + n) % n] : null;
+const go = (d, e) => { if (e) { e.stopPropagation(); e.preventDefault(); } setI(x => x + d); };
+const arrow = (side, d) => (
+<button aria-label={d < 0 ? "Previous photo" : "Next photo"} onClick={(e) => go(d, e)} style={{
+position: "absolute", top: "50%", [side]: compact ? "8px" : "14px", transform: "translateY(-50%)",
+width: compact ? "32px" : "44px", height: compact ? "32px" : "44px", borderRadius: "50%", border: "none", cursor: "pointer",
+background: "rgba(255,255,255,0.92)", color: BODY, fontSize: compact ? "16px" : "20px", lineHeight: 1,
+boxShadow: "0 2px 10px rgba(0,0,0,0.25)", display: "flex", alignItems: "center", justifyContent: "center" }}>{d < 0 ? "‹" : "›"}</button>
+);
+if (!cur) return <div style={{ aspectRatio: aspect, background: SAND, borderRadius: radius }} />;
+const idx = ((i % n) + n) % n;
+const nextSrc = list[(idx + 1) % n].u;
+return (
+<div style={{ position: "relative", borderRadius: radius, overflow: "hidden", background: SAND, aspectRatio: aspect, userSelect: "none" }}
+onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
+onTouchEnd={(e) => { if (touch.current == null) return; const dx = e.changedTouches[0].clientX - touch.current; touch.current = null; if (Math.abs(dx) > 40) setI(x => x + (dx < 0 ? 1 : -1)); }}>
+<img key={cur.u} src={cur.u} alt={cur.c || "Property photo"} onClick={onOpen ? () => onOpen(idx) : undefined}
+onError={() => { const real = photos.findIndex(p => p.u === cur.u); setBad(b => ({ ...b, [real]: true })); }}
+style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", cursor: onOpen ? "zoom-in" : "inherit" }} />
+<link rel="preload" as="image" href={nextSrc} />
+{n > 1 && arrow("left", -1)}
+{n > 1 && arrow("right", 1)}
+{cur.c && !compact && (
+<div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "28px 18px 14px", background: "linear-gradient(transparent, rgba(0,0,0,0.6))",
+color: WHITE, fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "12px", lineHeight: 1.5, pointerEvents: "none" }}>{cur.c}</div>
+)}
+<div style={{ position: "absolute", right: "12px", top: "12px", padding: "4px 12px", borderRadius: "999px", background: "rgba(26,22,18,0.65)", color: WHITE,
+fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "11px", letterSpacing: "1px", pointerEvents: "none" }}>{idx + 1} / {n}</div>
+</div>
+);
+}
+function Lightbox({ photos, start, onClose }) {
+const [i, setI] = useState(start);
+const n = photos.length;
 useEffect(() => {
-try {
-const id = new URLSearchParams(window.location.search).get("stay");
-if (!id) return;
-setTimeout(() => {
-const el = document.getElementById("stay-" + id);
-if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
-}, 600);
-} catch (e) {}
-}, []);
+const h = (e) => { if (e.key === "Escape") onClose(); if (e.key === "ArrowRight") setI(x => (x + 1) % n); if (e.key === "ArrowLeft") setI(x => (x - 1 + n) % n); };
+window.addEventListener("keydown", h);
+const prev = document.body.style.overflow; document.body.style.overflow = "hidden";
+return () => { window.removeEventListener("keydown", h); document.body.style.overflow = prev; };
+}, [n, onClose]);
+const btn = { position: "absolute", width: "48px", height: "48px", borderRadius: "50%", border: "none", cursor: "pointer", background: "rgba(255,255,255,0.92)", fontSize: "24px", color: BODY };
+return (
+<div onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 300, background: "rgba(10,8,6,0.94)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+<img src={photos[i].u} alt={photos[i].c || "Property photo"} onClick={(e) => e.stopPropagation()} style={{ maxWidth: "94vw", maxHeight: "88vh", objectFit: "contain", borderRadius: "12px" }} />
+<button aria-label="Close" onClick={onClose} style={{ ...btn, top: "18px", right: "18px", fontSize: "22px" }}>✕</button>
+{n > 1 && <button aria-label="Previous" onClick={(e) => { e.stopPropagation(); setI((i - 1 + n) % n); }} style={{ ...btn, left: "14px", top: "50%", transform: "translateY(-50%)" }}>‹</button>}
+{n > 1 && <button aria-label="Next" onClick={(e) => { e.stopPropagation(); setI((i + 1) % n); }} style={{ ...btn, right: "14px", top: "50%", transform: "translateY(-50%)" }}>›</button>}
+<div style={{ position: "absolute", bottom: "18px", left: 0, right: 0, textAlign: "center", color: "rgba(255,255,255,0.85)", fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "13px", padding: "0 20px" }}>
+{photos[i].c ? photos[i].c + "  ·  " : ""}{i + 1} / {n}
+</div>
+</div>
+);
+}
+function BookDirectPage({ setPage }) {
+const f = "'Futura','Century Gothic',sans-serif";
 return (
 <div className="tch-page">
 <div style={{ padding: "80px clamp(20px, 8%, 10%) 40px", background: CREAM, borderBottom: `1px solid ${RULE}`, textAlign: "center" }}>
 <SectionLabel text="Book Direct" />
 <Heading center>Stay with The Curated Host.</Heading>
+<p style={{ fontFamily: f, fontSize: "14px", color: WARM, lineHeight: "1.8", maxWidth: "560px", margin: "0 auto" }}>
+Two beachside homes in Bournemouth. Choose one to see all the photos, the details and live availability.
+</p>
 </div>
-{props.map((p, i) => (
-<div key={p.id} id={"stay-" + p.id} className="tch-book" style={{ padding: "clamp(40px, 6vw, 72px) clamp(20px, 8%, 10%)", background: i % 2 === 0 ? SAND : WHITE }}>
-<div style={{ maxWidth: "980px", margin: "0 auto" }}>
-<div style={{ display: "flex", gap: "36px", flexWrap: "wrap", alignItems: "center", marginBottom: "32px" }}>
-<img src={p.image} alt={p.name} style={{ flex: "1 1 340px", minWidth: 0, maxWidth: "100%", width: "100%", aspectRatio: "4 / 3",
-objectFit: "cover", borderRadius: "24px", border: `1px solid ${RULE}`, display: "block" }} />
-<div style={{ flex: "1 1 340px", minWidth: 0 }}>
-<SectionLabel text={p.area} />
-<Heading>{p.name}</Heading>
-<p style={{ fontFamily: f, fontSize: "14px", color: BODY, lineHeight: "1.85", marginBottom: "20px" }}>{p.blurb}</p>
-<div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-{p.facts.map((x, j) => (
-<span key={j} style={{ padding: "6px 14px", background: i % 2 === 0 ? WHITE : CREAM, border: `1px solid ${RULE}`, borderRadius: "999px",
-fontFamily: f, fontSize: "11px", color: WARM, letterSpacing: "0.5px" }}>{x}</span>
-))}
-</div>
-</div>
-</div>
-<div style={{ background: i % 2 === 0 ? WHITE : CREAM, border: `1px solid ${RULE}`, borderRadius: "24px", padding: "clamp(16px, 3vw, 28px)" }}>
-<div style={{ fontFamily: f, fontSize: "11px", color: TERRA, letterSpacing: "2px", textTransform: "uppercase", fontWeight: "bold", marginBottom: "14px" }}>Check availability &amp; book</div>
-<BookingWidget propertyId={p.id} />
-</div>
+<div style={{ padding: "clamp(32px, 5vw, 56px) clamp(20px, 8%, 10%)", background: WHITE }}>
+<div style={{ maxWidth: "1000px", margin: "0 auto", display: "flex", gap: "28px", flexWrap: "wrap" }}>
+{STAYS.map(st => (
+<div key={st.id} data-reveal onClick={() => setPage("Stay:" + st.id)} style={{ flex: "1 1 400px", minWidth: 0, cursor: "pointer", background: CREAM, border: `1px solid ${RULE}`, borderRadius: "24px", overflow: "hidden" }}>
+<PhotoCarousel photos={st.photos.slice(0, 8)} aspect="4 / 3" radius="0" compact />
+<div style={{ padding: "22px 24px 26px" }}>
+<div style={{ fontFamily: f, fontSize: "10px", color: WARM, letterSpacing: "2px", textTransform: "uppercase", marginBottom: "8px" }}>{st.area}</div>
+<div style={{ fontFamily: f, fontSize: "20px", fontWeight: "bold", color: TERRA, marginBottom: "10px" }}>{st.name}</div>
+<div style={{ fontFamily: f, fontSize: "13px", color: BODY, lineHeight: "1.7", marginBottom: "14px" }}>{st.tagline}. {st.facts.slice(0, 2).join(" · ")}.</div>
+<span style={{ display: "inline-block", padding: "11px 24px", background: TERRA, borderRadius: "999px", color: WHITE, fontFamily: f, fontSize: "11px", letterSpacing: "1.5px", textTransform: "uppercase", fontWeight: "bold" }}>View &amp; book →</span>
 </div>
 </div>
 ))}
+</div>
+</div>
 <div style={{ padding: "clamp(40px, 6vw, 72px) clamp(20px, 8%, 10%)", background: DARK, textAlign: "center" }}>
 <Heading light center>Questions before you book?</Heading>
 <p style={{ fontFamily: f, fontSize: "14px", color: "rgba(255,255,255,0.6)", marginBottom: "32px", maxWidth: "480px", marginLeft: "auto", marginRight: "auto" }}>
@@ -998,6 +1070,58 @@ Longer stay, a special occasion or something to check? Just ask.
 </p>
 <FormBtn text="Get In Touch" setPage={setPage} />
 </div>
+</div>
+);
+}
+function StayDetailPage({ id, setPage }) {
+const f = "'Futura','Century Gothic',sans-serif";
+const st = STAYS.find(x => x.id === id) || STAYS[0];
+const [lb, setLb] = useState(null);
+const h = (t) => <div style={{ fontFamily: f, fontSize: "11px", color: TERRA, letterSpacing: "2px", textTransform: "uppercase", fontWeight: "bold", margin: "34px 0 14px" }}>{t}</div>;
+return (
+<div className="tch-page">
+<div className="tch-book" style={{ padding: "96px clamp(16px, 6%, 8%) 56px", background: CREAM }}>
+<div style={{ maxWidth: "1080px", margin: "0 auto" }}>
+<button onClick={() => setPage("Book Direct")} style={{ background: "transparent", border: "none", cursor: "pointer", fontFamily: f, fontSize: "12px", letterSpacing: "1.5px", textTransform: "uppercase", color: TERRA, fontWeight: "bold", padding: "6px 0", marginBottom: "14px" }}>← All stays</button>
+<PhotoCarousel photos={st.photos} onOpen={(k) => setLb(k)} aspect="16 / 10" radius="24px" />
+<div style={{ display: "flex", gap: "36px", flexWrap: "wrap", marginTop: "30px", alignItems: "flex-start" }}>
+<div style={{ flex: "1 1 460px", minWidth: 0 }}>
+<div style={{ fontFamily: f, fontSize: "10px", color: WARM, letterSpacing: "2px", textTransform: "uppercase", marginBottom: "8px" }}>{st.area}</div>
+<Heading>{st.name}</Heading>
+<div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "6px" }}>
+{[...st.facts, "Check-in " + st.checkin, "Check-out " + st.checkout].map((x, j) => (
+<span key={j} style={{ padding: "6px 14px", background: WHITE, border: `1px solid ${RULE}`, borderRadius: "999px", fontFamily: f, fontSize: "11px", color: WARM, letterSpacing: "0.5px" }}>{x}</span>
+))}
+</div>
+{h("About this stay")}
+{st.about.map((t, j) => <p key={j} style={{ fontFamily: f, fontSize: "14px", color: BODY, lineHeight: "1.85", marginBottom: "14px" }}>{t}</p>)}
+{h("What this place offers")}
+<div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+{st.amenities.map((x, j) => (
+<span key={j} style={{ padding: "8px 16px", background: WHITE, border: `1px solid ${RULE}`, borderRadius: "999px", fontFamily: f, fontSize: "12px", color: BODY }}>{x}</span>
+))}
+</div>
+{h("House rules")}
+<div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+{st.rules.map((x, j) => (
+<span key={j} style={{ padding: "8px 16px", background: SAND, borderRadius: "999px", fontFamily: f, fontSize: "12px", color: BODY }}>{x}</span>
+))}
+</div>
+</div>
+<div style={{ flex: "1 1 380px", minWidth: 0, position: "sticky", top: "110px", alignSelf: "flex-start" }}>
+<div style={{ background: WHITE, border: `1px solid ${RULE}`, borderRadius: "24px", padding: "clamp(16px, 3vw, 26px)", boxShadow: "0 8px 28px rgba(26,22,18,0.08)" }}>
+<div style={{ fontFamily: f, fontSize: "11px", color: TERRA, letterSpacing: "2px", textTransform: "uppercase", fontWeight: "bold", marginBottom: "12px" }}>Check availability &amp; book</div>
+<BookingWidget propertyId={st.id} />
+</div>
+</div>
+</div>
+</div>
+</div>
+<div style={{ padding: "clamp(40px, 6vw, 64px) clamp(20px, 8%, 10%)", background: DARK, textAlign: "center" }}>
+<Heading light center>Questions before you book?</Heading>
+<FormBtn text="Get In Touch" setPage={setPage} />
+</div>
+{lb !== null && <Lightbox photos={st.photos} start={lb} onClose={() => setLb(null)} />}
 </div>
 );
 }
@@ -2223,15 +2347,30 @@ export default function App() {
 const [page, setPage] = useState(() => {
 try {
 const q = new URLSearchParams(window.location.search);
-if (q.get("stay") || window.location.hash === "#book") return "Book Direct";
+if (q.get("stay")) return "Stay:" + q.get("stay");
+if (window.location.hash === "#book") return "Book Direct";
 } catch (e) {}
 return "Home";
 });
 useScrollReveal(page);
 const changePage = (p) => {
 setPage(p);
+try {
+if (p.indexOf("Stay:") === 0) window.history.pushState({}, "", "?stay=" + p.slice(5));
+else if (window.location.search) window.history.pushState({}, "", window.location.pathname);
+} catch (e) {}
 window.scrollTo({ top: 0, behavior: "smooth" });
 };
+useEffect(() => {
+const onPop = () => {
+try {
+const id = new URLSearchParams(window.location.search).get("stay");
+setPage(id ? "Stay:" + id : "Book Direct");
+} catch (e) {}
+};
+window.addEventListener("popstate", onPop);
+return () => window.removeEventListener("popstate", onPop);
+}, []);
 return (
 <div style={{ background: "#E9E1CE", minHeight: "100vh" }}>
 <style>{GLOBAL_CSS}</style>
@@ -2241,6 +2380,7 @@ return (
 {page === "About" && <AboutPage setPage={changePage} />}
 {page === "Speaking" && <EngagementsPage setPage={changePage} />}
 {page === "Book Direct" && <BookDirectPage setPage={changePage} />}
+{page.indexOf("Stay:") === 0 && <StayDetailPage key={page} id={page.slice(5)} setPage={changePage} />}
 {page === "Millennicast" && <MillennicastPage setPage={changePage} />}
 {page === "Property Management" && <PropertyManagementPage setPage={changePage} />}
 {page === "Guest Handbooks" && <GuestHandbooksPage setPage={changePage} />}
