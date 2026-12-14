@@ -98,7 +98,7 @@ blurb: "Interior design and styling for short-term rentals",
 kw: "interior design styling furnishing decor interieur inrichting" },
 { title: "About", page: "About", blurb: "About The Curated Host",
 kw: "about us who ruben story values over ons" },
-{ title: "Speaking", page: "Speaking", blurb: "Talks, guest lectures and appearances",
+{ title: "Speaking", page: "Speaking", blurb: "Talks and appearances on short-term rental, property and hosting",
 kw: "speaking public speaker talks engagements events ucla lecture spreker" },
 { title: "Millennicast", page: "Millennicast", blurb: "The podcast and its episodes",
 kw: "millennicast podcast episodes listen spotify apple" },
@@ -877,106 +877,86 @@ letterSpacing: "1.5px", textTransform: "uppercase", color: TERRA,
 );
 }
 function EngagementsPage({ setPage }) {
-const upcoming = [
+const f = "'Futura','Century Gothic',sans-serif";
+const topics = [
+{ title: "Short-term rental & property", desc: "What it takes to run Airbnb properties well, from guest experience and pricing to building a reliable local team." },
+{ title: "Hosting & the guest experience", desc: "How small details, clear communication and a well-run arrival turn a stay into a five-star review." },
+{ title: "Building a business across borders", desc: "Starting and growing a property business across the Netherlands, the UK and the U.S., drawing on law, technology and entrepreneurship." },
+];
+const past = [
 {
 title: "The U.S. Midterms and the World: Transatlantic and Global Perspectives on America's Political Future",
-org: "UCLA Alumni UK Network × UChicago Booth UK",
-role: "Delivering the introductory remarks",
-date: "22 Oct 2026",
-location: "Institution of Mechanical Engineers, London",
+org: "UCLA Alumni UK Network × UChicago Booth UK", location: "Institution of Mechanical Engineers, London",
+role: "Introductory remarks", date: "22 Oct 2026",
 image: "https://uploads.tickettailorassets.com/c_scale,w_800/v1/production/userfiles/rrrfwiudy1ny2jjtjoga.jpg",
 url: "https://www.tickettailor.com/events/uclaeurope/2350451",
 },
-{
-title: "Guest Lecture — Privacy, Data & Cyber Security Law",
-org: "UCLA School of Law",
-role: "Guest speaker",
-date: "Pending — Fall Semester",
-location: "Virtual",
-pending: true,
-},
-];
-const past = [
 {
 title: "Guest talk", org: "Renaissance Foundation × UCLA", date: "2026", location: "London, UK",
 image: IMG_SPEAKING_ACTION,
 instagramUrl: "https://www.instagram.com/p/DUX9j3MjoJK/",
 },
 ];
+const linkBtn = (href, label, external) => (
+<a href={href} target="_blank" rel="noopener noreferrer" style={{
+display: "inline-flex", alignItems: "center", gap: "8px", padding: "8px 16px", background: "transparent",
+border: `1px solid ${TERRA}`, borderRadius: "999px", fontFamily: f, fontSize: "10px", letterSpacing: "1.5px",
+textTransform: "uppercase", color: TERRA, fontWeight: "bold", textDecoration: "none" }}>{label}</a>
+);
 return (
 <div className="tch-page">
 <div style={{ padding: "80px 10% 64px", background: CREAM, borderBottom: `1px solid ${RULE}` }}>
 <div style={{ maxWidth: "1000px", margin: "0 auto", display: "flex", gap: "48px",
 alignItems: "center", flexWrap: "wrap-reverse" }}>
 <div style={{ flex: "1 1 380px", minWidth: 0 }}>
-<SectionLabel text="Public Speaking" />
-<Heading>Engagements.</Heading>
-<p style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "14px", color:
-WARM, lineHeight: "1.8" }}>
-I speak on communication, clarity and connection — drawing on experience across
-legal, international and entrepreneurial environments. Below is a selection of past and
-upcoming engagements.
+<SectionLabel text="Speaking · The Curated Host" />
+<Heading>Speaking &amp; appearances.</Heading>
+<p style={{ fontFamily: f, fontSize: "14px", color: WARM, lineHeight: "1.8", marginBottom: "14px" }}>
+As founder of The Curated Host, I speak about short-term rental, property and hospitality, and
+about building a business across borders. Drawing on legal training, a UCLA LL.M. in technology law
+and policy, and hands-on hosting experience, I focus on communication, clarity and connection.
 </p>
+<div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "22px" }}>
+<button onClick={() => { setPage("Property Management"); window.scrollTo({ top: 0, behavior: "smooth" }); }} style={{
+padding: "12px 26px", background: TERRA, border: "none", borderRadius: "999px", cursor: "pointer",
+fontFamily: f, fontSize: "11px", letterSpacing: "1.5px", textTransform: "uppercase", color: WHITE, fontWeight: "bold" }}>The Curated Host</button>
+<button onClick={() => { setPage("Millennicast"); window.scrollTo({ top: 0, behavior: "smooth" }); }} style={{
+padding: "12px 26px", background: "transparent", border: `1px solid ${TERRA}`, borderRadius: "999px", cursor: "pointer",
+fontFamily: f, fontSize: "11px", letterSpacing: "1.5px", textTransform: "uppercase", color: TERRA, fontWeight: "bold" }}>The Podcast</button>
+</div>
 </div>
 <div style={{ flex: "1 1 340px", minWidth: "260px" }}>
 <img src={IMG_ENGAGEMENT_TALK} alt="Ruben de Bruin speaking to a room" style={{
-width: "100%", display: "block", borderRadius: "2px", border: `1px solid ${RULE}` }} />
+width: "100%", display: "block", borderRadius: "24px", border: `1px solid ${RULE}` }} />
 </div>
 </div>
 </div>
-<div style={{ padding: "clamp(40px, 6vw, 80px) clamp(20px, 8%, 10%)", background: WHITE }}>
+<div style={{ padding: "clamp(40px, 6vw, 72px) clamp(20px, 8%, 10%)", background: WHITE }}>
 <div style={{ maxWidth: "min(900px, 100%)", margin: "0 auto" }}>
-<SectionLabel text="Past engagements & media" />
-<Heading>Recent appearances.</Heading>
-<div style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "32px", marginBottom: "64px" }}>
-{past.map((e, i) => (
-<div key={i} data-reveal style={{ padding: "24px 28px", background: CREAM, border: `1px solid ${RULE}`,
-borderRadius: "2px", display: "flex", alignItems: "center", justifyContent: "space-between",
-flexWrap: "wrap", gap: "16px" }}>
-<div style={{ display: "flex", alignItems: "center", gap: "20px", minWidth: 0, flexWrap: "wrap" }}>
-{e.image && (
-<img src={e.image} alt={e.title} style={{ width: "104px", height: "104px",
-objectFit: "cover", borderRadius: "2px", flexShrink: 0 }} />
-)}
-<div style={{ minWidth: 0 }}>
-<div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "15px",
-fontWeight: "bold", color: BODY, marginBottom: "6px" }}>{e.title}</div>
-<div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "12px", color:
-WARM, marginBottom: e.instagramUrl ? "14px" : "0" }}>{e.org} · {e.location}</div>
-{e.instagramUrl && (
-<a href={e.instagramUrl} target="_blank" rel="noopener noreferrer" style={{
-display: "inline-flex", alignItems: "center", gap: "8px", padding: "8px 16px",
-background: "transparent", border: `1px solid ${TERRA}`, borderRadius: "2px",
-fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "10px",
-letterSpacing: "1.5px", textTransform: "uppercase", color: TERRA,
-fontWeight: "bold", textDecoration: "none",
-}}>
-<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={TERRA} strokeWidth="2">
-<rect x="2" y="2" width="20" height="20" rx="5" />
-<circle cx="12" cy="12" r="4" />
-<circle cx="17.5" cy="6.5" r="1" fill={TERRA} stroke="none" />
-</svg>
-View on Instagram
-</a>
-)}
-</div>
-</div>
-<div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "12px",
-color: WARM, fontWeight: "bold", letterSpacing: "1px", textTransform: "uppercase" }}>{e.date}</div>
+<SectionLabel text="What I speak about" />
+<Heading>Property, hosting and building a business.</Heading>
+<div style={{ display: "flex", gap: "16px", flexWrap: "wrap", marginTop: "28px" }}>
+{topics.map((t, i) => (
+<div key={i} data-reveal style={{ flex: "1 1 200px", padding: "24px 24px", background: CREAM, border: `1px solid ${RULE}`, borderRadius: "24px" }}>
+<div style={{ fontFamily: f, fontSize: "15px", fontWeight: "bold", color: BODY, marginBottom: "10px" }}>{t.title}</div>
+<div style={{ fontFamily: f, fontSize: "13px", color: WARM, lineHeight: "1.7" }}>{t.desc}</div>
 </div>
 ))}
-<div style={{ padding: "24px 28px", background: CREAM, border: `1px solid ${RULE}`,
-borderRadius: "2px" }}>
-<div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "12px",
-marginBottom: "18px" }}>
-<div>
-<div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "15px",
-fontWeight: "bold", color: BODY, marginBottom: "6px" }}>Podcast guest, Episode 66</div>
-<div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "12px", color:
-WARM }}>Superhosts Down Under with Silvia and Ray · Remote</div>
 </div>
-<div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "12px",
-color: WARM, fontWeight: "bold", letterSpacing: "1px", textTransform: "uppercase" }}>Sep 2026</div>
+</div>
+</div>
+<div style={{ padding: "clamp(40px, 6vw, 80px) clamp(20px, 8%, 10%)", background: SAND }}>
+<div style={{ maxWidth: "min(900px, 100%)", margin: "0 auto" }}>
+<SectionLabel text="Engagements & media" />
+<Heading>Recent appearances.</Heading>
+<div style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "32px" }}>
+<div data-reveal style={{ padding: "24px 28px", background: WHITE, border: `1px solid ${RULE}`, borderRadius: "24px" }}>
+<div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "12px", marginBottom: "18px" }}>
+<div>
+<div style={{ fontFamily: f, fontSize: "15px", fontWeight: "bold", color: BODY, marginBottom: "6px" }}>Podcast guest, Episode 66</div>
+<div style={{ fontFamily: f, fontSize: "12px", color: WARM }}>Superhosts Down Under with Silvia and Ray · Short-term rental · Remote</div>
+</div>
+<div style={{ fontFamily: f, fontSize: "12px", color: WARM, fontWeight: "bold", letterSpacing: "1px", textTransform: "uppercase" }}>Sep 2026</div>
 </div>
 <iframe
 style={{ borderRadius: "12px", display: "block" }}
@@ -990,71 +970,50 @@ loading="lazy"
 title="Superhosts Down Under — Episode 66 with Ruben de Bruin"
 />
 </div>
+<div data-reveal style={{ padding: "24px 28px", background: WHITE, border: `1px solid ${RULE}`, borderRadius: "24px",
+display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "16px" }}>
+<div style={{ minWidth: 0 }}>
+<div style={{ fontFamily: f, fontSize: "15px", fontWeight: "bold", color: BODY, marginBottom: "6px" }}>Host, The Millennicast</div>
+<div style={{ fontFamily: f, fontSize: "12px", color: WARM, lineHeight: "1.6", marginBottom: "14px" }}>Real estate, entrepreneurship and real conversations with inspiring professionals.</div>
+<button onClick={() => { setPage("Millennicast"); window.scrollTo({ top: 0, behavior: "smooth" }); }} style={{
+padding: "8px 16px", background: "transparent", border: `1px solid ${TERRA}`, borderRadius: "999px", cursor: "pointer",
+fontFamily: f, fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: TERRA, fontWeight: "bold" }}>Listen to the show</button>
 </div>
-<SectionLabel text="Upcoming" />
-<Heading>What's next.</Heading>
-<div style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "32px" }}>
-{upcoming.map((e, i) => {
-const CardTag = e.url ? "a" : "div";
-const cardProps = e.url ? { href: e.url, target: "_blank", rel: "noopener noreferrer" } : {};
-return (
-<CardTag key={i} {...cardProps} style={{
-padding: "24px 28px", background: SAND, border: `1px solid ${RULE}`,
-borderRadius: "2px", display: "flex", alignItems: "center", justifyContent: "space-between",
-flexWrap: "wrap", gap: "16px", textDecoration: "none" }}>
+<div style={{ fontFamily: f, fontSize: "12px", color: WARM, fontWeight: "bold", letterSpacing: "1px", textTransform: "uppercase" }}>Ongoing</div>
+</div>
+{past.map((e, i) => (
+<div key={i} data-reveal style={{ padding: "24px 28px", background: WHITE, border: `1px solid ${RULE}`,
+borderRadius: "24px", display: "flex", alignItems: "center", justifyContent: "space-between",
+flexWrap: "wrap", gap: "16px" }}>
 <div style={{ display: "flex", alignItems: "center", gap: "20px", minWidth: 0, flexWrap: "wrap" }}>
-{e.image ? (
+{e.image && (
 <img src={e.image} alt={e.title} style={{ width: "104px", height: "104px",
-objectFit: "cover", borderRadius: "2px", flexShrink: 0 }} />
-) : (
-<div style={{ width: "104px", height: "104px", borderRadius: "2px", flexShrink: 0,
-background: DARK, display: "flex", flexDirection: "column", alignItems: "center",
-justifyContent: "center", gap: "6px" }}>
-<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke={TERRA} strokeWidth="1.5">
-<path d="M12 3L2 8l10 5 10-5-10-5z" />
-<path d="M6 10.5V16c0 1.5 2.5 3 6 3s6-1.5 6-3v-5.5" />
-<path d="M22 8v6" strokeLinecap="round" />
-</svg>
-<span style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "8px",
-color: "rgba(255,255,255,0.5)", letterSpacing: "0.5px", textTransform: "uppercase" }}>UCLA Law</span>
-</div>
+objectFit: "cover", borderRadius: "16px", flexShrink: 0 }} />
 )}
 <div style={{ minWidth: 0 }}>
-<div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "15px",
-fontWeight: "bold", color: BODY, marginBottom: "6px", maxWidth: "480px" }}>{e.title}</div>
+<div style={{ fontFamily: f, fontSize: "15px", fontWeight: "bold", color: BODY, marginBottom: "8px", maxWidth: "480px" }}>{e.title}</div>
 {e.role && (
-<div style={{ display: "inline-block", padding: "3px 10px", background: TERRA,
-borderRadius: "2px", marginBottom: "8px" }}>
-<span style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "10px",
-color: WHITE, letterSpacing: "1px", textTransform: "uppercase", fontWeight: "bold"
-}}>{e.role}</span>
+<div style={{ display: "inline-block", padding: "3px 12px", background: TERRA, borderRadius: "999px", marginBottom: "8px" }}>
+<span style={{ fontFamily: f, fontSize: "10px", color: WHITE, letterSpacing: "1px", textTransform: "uppercase", fontWeight: "bold" }}>{e.role}</span>
 </div>
 )}
-<div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "12px", color:
-WARM, marginBottom: "4px" }}>{e.org}</div>
-<div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "12px", color:
-WARM }}>{e.location}</div>
+<div style={{ fontFamily: f, fontSize: "12px", color: WARM, marginBottom: (e.instagramUrl || e.url) ? "14px" : "0" }}>{e.org} · {e.location}</div>
+{e.instagramUrl && linkBtn(e.instagramUrl, "View on Instagram")}
+{e.url && linkBtn(e.url, "Event details")}
 </div>
 </div>
-<div style={e.pending ? {
-fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "11px",
-color: TERRA, fontWeight: "bold", letterSpacing: "1px", textTransform: "uppercase",
-padding: "6px 12px", border: `1px dashed ${TERRA}`, borderRadius: "2px", whiteSpace: "nowrap"
-} : {
-fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "12px",
-color: TERRA, fontWeight: "bold", letterSpacing: "1px", textTransform: "uppercase"
-}}>{e.date}</div>
-</CardTag>
-);
-})}
+<div style={{ fontFamily: f, fontSize: "12px", color: WARM, fontWeight: "bold", letterSpacing: "1px", textTransform: "uppercase" }}>{e.date}</div>
+</div>
+))}
 </div>
 </div>
 </div>
 <div style={{ padding: "clamp(40px, 6vw, 80px) clamp(20px, 8%, 10%)", background: DARK, textAlign: "center" }}>
 <Heading light center>Invite me to speak.</Heading>
-<p style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "14px", color:
-"rgba(255,255,255,0.6)", marginBottom: "40px", maxWidth: "500px", marginLeft: "auto", marginRight: "auto" }}>
-For speaking enquiries, get in touch with details of your event, audience and topic.
+<p style={{ fontFamily: f, fontSize: "14px", color:
+"rgba(255,255,255,0.6)", marginBottom: "40px", maxWidth: "540px", marginLeft: "auto", marginRight: "auto" }}>
+Hosting a conference, panel, podcast or event on short-term rental, property or entrepreneurship?
+Get in touch with details of your event, audience and topic.
 </p>
 <FormBtn text="Enquire About a Talk" setPage={setPage} />
 </div>
