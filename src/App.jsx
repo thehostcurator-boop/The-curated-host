@@ -192,8 +192,9 @@ return (
 );
 }
 function Nav({ page, setPage }) {
-const topLinks = ["Home", "Book Direct", "About", "Millennicast", "Speaking"];
-const pmLinks = ["Property Management", "Guest Handbooks", "Interior Design"];
+const mainLinks = ["Home", "Property Management", "Guest Handbooks", "Interior Design", "Book Direct", "About"];
+const moreLinks = ["Millennicast", "Speaking"];
+const labelOf = (l) => (l === "Millennicast" ? "Podcast" : l);
 const [menuOpen, setMenuOpen] = useState(false);
 const [pmOpen, setPmOpen] = useState(false);
 const width = useWidth();
@@ -207,11 +208,11 @@ window.addEventListener("mousedown", h);
 return () => window.removeEventListener("mousedown", h);
 }, []);
 const font = "'Futura','Century Gothic',sans-serif";
-const isPmActive = pmLinks.includes(page);
+const isPmActive = moreLinks.includes(page);
 const edge = "clamp(10px, 2vw, 28px)";
 const linkStyle = (active) => ({
-padding: "10px clamp(4px, 0.6vw, 8px)", background: "transparent", border: "none", cursor: "pointer",
-fontFamily: font, fontSize: "clamp(11px, 1.1vw, 14px)", letterSpacing: "0.6px", textTransform: "uppercase",
+padding: "10px clamp(3px, 0.45vw, 7px)", background: "transparent", border: "none", cursor: "pointer",
+fontFamily: font, fontSize: "clamp(10px, 0.85vw, 12.5px)", letterSpacing: "0.3px", textTransform: "uppercase",
 color: active ? TERRA : BODY, fontWeight: active ? "bold" : "normal",
 whiteSpace: "nowrap", flexShrink: 0, display: "flex", alignItems: "center", gap: "5px",
 });
@@ -255,29 +256,26 @@ flexDirection: "column", gap: "6px", padding: "10px",
 </button>
 ) : (
 <div style={{ display: "flex", gap: "2px", alignItems: "center", flexWrap: "nowrap" }}>
-<button onClick={() => setPage("Home")} style={linkStyle(page === "Home")}>Home</button>
+{mainLinks.map(l => (
+<button key={l} onClick={() => setPage(l)} style={linkStyle(page === l)}>{l}</button>
+))}
 <div ref={pmRef} style={{ position: "relative", flexShrink: 0 }}>
 <button onClick={() => setPmOpen(o => !o)} style={linkStyle(isPmActive)}>
-Property Management <span style={{ fontSize: "10px" }}>{pmOpen ? "▴" : "▾"}</span></button>
+More <span style={{ fontSize: "10px" }}>{pmOpen ? "▴" : "▾"}</span></button>
 {pmOpen && (
-<div style={{ ...dropStyle, left: 0 }}>
-{pmLinks.map(l => (
-<button key={l} onClick={() => { setPage(l); setPmOpen(false); }} style={dropItem(page === l)}>
-{l === "Property Management" ? "Overview" : l}</button>
+<div style={{ ...dropStyle, right: 0, minWidth: "170px" }}>
+{moreLinks.map(l => (
+<button key={l} onClick={() => { setPage(l); setPmOpen(false); }} style={dropItem(page === l)}>{labelOf(l)}</button>
 ))}
 </div>
 )}
 </div>
-<button onClick={() => setPage("Book Direct")} style={linkStyle(page === "Book Direct")}>Book Direct</button>
-<button onClick={() => setPage("About")} style={linkStyle(page === "About")}>About</button>
-<button onClick={() => setPage("Millennicast")} style={linkStyle(page === "Millennicast")}>Podcast</button>
-<button onClick={() => setPage("Speaking")} style={linkStyle(page === "Speaking")}>Speaking</button>
 <div style={{ marginLeft: "10px", marginRight: "8px" }}>
-<SearchBox setPage={setPage} mode={width >= 1400 ? "inline" : "icon"} />
+<SearchBox setPage={setPage} mode={width >= 1600 ? "inline" : "icon"} />
 </div>
 <button onClick={() => setPage("Contact")} style={{
-padding: width < 1150 ? "11px 16px" : "13px 24px", background: TERRA, border: "none", borderRadius: "999px", cursor: "pointer",
-fontFamily: font, fontSize: width < 1150 ? "11px" : "13px", letterSpacing: "1px", textTransform: "uppercase",
+padding: width < 1500 ? "11px 16px" : "13px 24px", background: TERRA, border: "none", borderRadius: "999px", cursor: "pointer",
+fontFamily: font, fontSize: width < 1500 ? "11px" : "13px", letterSpacing: "1px", textTransform: "uppercase",
 color: WHITE, fontWeight: "bold", whiteSpace: "nowrap", flexShrink: 0,
 }}>Get In Touch</button>
 </div>
@@ -290,15 +288,10 @@ borderRadius: "26px", boxShadow: "0 12px 40px rgba(26,22,18,0.18)", padding: "18
 display: "flex", flexDirection: "column", maxHeight: "calc(100vh - 110px)", overflowY: "auto",
 }}>
 <SearchBox setPage={setPage} mode="mobile" onDone={() => setMenuOpen(false)} />
-{topLinks.map(l => (
-<button key={l} onClick={() => { setPage(l); setMenuOpen(false); }} style={mobileItem(page === l)}>{l === "Millennicast" ? "Podcast" : l}</button>
+{[...mainLinks, ...moreLinks].map(l => (
+<button key={l} onClick={() => { setPage(l); setMenuOpen(false); }} style={mobileItem(page === l)}>{labelOf(l)}</button>
 ))}
 <button onClick={() => { setPage("Contact"); setMenuOpen(false); }} style={mobileItem(page === "Contact")}>Contact</button>
-<div style={mobileHead}>Property Management</div>
-{pmLinks.map(l => (
-<button key={l} onClick={() => { setPage(l); setMenuOpen(false); }} style={mobileItem(page === l)}>
-{l === "Property Management" ? "Overview" : l}</button>
-))}
 </div>
 )}
 </>
@@ -916,36 +909,25 @@ blurb: "A peaceful ground-floor apartment in a restored Victorian house, with hi
 facts: ["Sleeps 3", "1 bedroom · super king bed", "Off-road parking", "Private garden", "Check-in 3pm · out 10am"],
 },
 ];
-const perks = [
-{ t: "Best price", d: "Book direct with the people who run the property, with no platform service fees added on top." },
-{ t: "A real host", d: "Questions before or during your stay go straight to us, not to a call centre." },
-{ t: "Curated stays", d: "The same standard as our Airbnb Superhost listings, including a printed guest handbook in every property." },
-];
+const [sel, setSel] = useState(0);
+const p = props[sel];
 return (
 <div className="tch-page">
-<div style={{ padding: "80px 10% 56px", background: CREAM, borderBottom: `1px solid ${RULE}` }}>
-<div style={{ maxWidth: "820px", margin: "0 auto", textAlign: "center" }}>
+<div className="tch-book" style={{ padding: "80px clamp(20px, 8%, 10%) 56px", background: CREAM, borderBottom: `1px solid ${RULE}` }}>
+<div style={{ maxWidth: "980px", margin: "0 auto" }}>
+<div style={{ textAlign: "center", marginBottom: "28px" }}>
 <SectionLabel text="Book Direct" />
 <Heading center>Stay with The Curated Host.</Heading>
-<p style={{ fontFamily: f, fontSize: "15px", color: WARM, lineHeight: "1.8", maxWidth: "620px", margin: "0 auto" }}>
-Two beachside homes in Bournemouth, run by us. Check availability, see the price for your dates and book
-directly below.
-</p>
 </div>
-</div>
-<div style={{ padding: "clamp(32px, 5vw, 56px) clamp(20px, 8%, 10%)", background: WHITE }}>
-<div style={{ maxWidth: "900px", margin: "0 auto", display: "flex", gap: "16px", flexWrap: "wrap" }}>
-{perks.map((p, i) => (
-<div key={i} data-reveal style={{ flex: "1 1 220px", padding: "22px 24px", background: CREAM, border: `1px solid ${RULE}`, borderRadius: "24px" }}>
-<div style={{ fontFamily: f, fontSize: "14px", fontWeight: "bold", color: BODY, marginBottom: "8px" }}>{p.t}</div>
-<div style={{ fontFamily: f, fontSize: "13px", color: WARM, lineHeight: "1.7" }}>{p.d}</div>
-</div>
+<div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap", marginBottom: "36px" }}>
+{props.map((x, i) => (
+<button key={x.id} onClick={() => setSel(i)} style={{
+padding: "12px 24px", borderRadius: "999px", cursor: "pointer", fontFamily: f, fontSize: "12px",
+letterSpacing: "1.2px", textTransform: "uppercase", fontWeight: "bold",
+background: sel === i ? TERRA : "transparent", color: sel === i ? WHITE : TERRA, border: `1px solid ${TERRA}` }}>{x.name}</button>
 ))}
 </div>
-</div>
-{props.map((p, i) => (
-<div key={p.id} id={"stay-" + p.id} style={{ padding: "clamp(40px, 6vw, 72px) clamp(20px, 8%, 10%)", background: i % 2 === 0 ? SAND : WHITE }}>
-<div style={{ maxWidth: "980px", margin: "0 auto" }}>
+<div key={p.id}>
 <div style={{ display: "flex", gap: "36px", flexWrap: "wrap", alignItems: "center", marginBottom: "32px" }}>
 <img src={p.image} alt={p.name} style={{ flex: "1 1 340px", minWidth: 0, maxWidth: "100%", width: "100%", aspectRatio: "4 / 3",
 objectFit: "cover", borderRadius: "24px", border: `1px solid ${RULE}`, display: "block" }} />
@@ -961,13 +943,13 @@ fontFamily: f, fontSize: "11px", color: WARM, letterSpacing: "0.5px" }}>{x}</spa
 </div>
 </div>
 </div>
-<div style={{ background: WHITE, border: `1px solid ${RULE}`, borderRadius: "24px", padding: "clamp(16px, 3vw, 28px)" }}>
+<div style={{ background: WHITE, border: `1px solid ${RULE}`, borderRadius: "24px", padding: "clamp(16px, 3vw, 28px)", minHeight: "560px" }}>
 <div style={{ fontFamily: f, fontSize: "11px", color: TERRA, letterSpacing: "2px", textTransform: "uppercase", fontWeight: "bold", marginBottom: "14px" }}>Check availability &amp; book</div>
 <BookingWidget propertyId={p.id} />
 </div>
 </div>
 </div>
-))}
+</div>
 <div style={{ padding: "clamp(40px, 6vw, 72px) clamp(20px, 8%, 10%)", background: DARK, textAlign: "center" }}>
 <Heading light center>Questions before you book?</Heading>
 <p style={{ fontFamily: f, fontSize: "14px", color: "rgba(255,255,255,0.6)", marginBottom: "32px", maxWidth: "480px", marginLeft: "auto", marginRight: "auto" }}>
@@ -2128,6 +2110,7 @@ England and Wales, company number 17431364.</div>
 }
 const GLOBAL_CSS = `
 .tch-page{padding-top:112px}
+.tch-page > div.tch-book{overflow:visible}
 .tch-page > div{width:auto !important;margin:0 clamp(10px,2vw,28px) clamp(12px,1.6vw,20px);border-radius:clamp(22px,3vw,40px);overflow:hidden;border-bottom:none !important}
 .tch-footer{margin:0 clamp(10px,2vw,28px) clamp(10px,2vw,28px);border-radius:clamp(22px,3vw,40px)}
 @media (max-width:900px){.tch-page{padding-top:92px}}
