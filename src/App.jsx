@@ -873,21 +873,46 @@ letterSpacing: "1.5px", textTransform: "uppercase", color: TERRA,
 </div>
 );
 }
-function BookingWidget({ propertyId }) {
+function BookingWidget({ propertyId, setPage }) {
 const boxRef = useRef(null);
+const [failed, setFailed] = useState(false);
 useEffect(() => {
 const box = boxRef.current;
 if (!box) return;
+setFailed(false);
 box.innerHTML = "";
+const old = document.getElementById("booking-iframe");
+if (old && old.parentNode) old.parentNode.removeChild(old);
+const holder = document.createElement("div");
+holder.id = "tch-booking-container";
+box.appendChild(holder);
 const sc = document.createElement("script");
 sc.src = "https://cdn.hsptb.com/direct-booking-widget/widget-loader.prod.js";
 sc.setAttribute("data-site-uuid", "a375e088-b45c-4f79-8aa7-cf031afa5512");
 sc.setAttribute("data-property-id", propertyId);
 sc.setAttribute("data-theme", "multi");
+sc.setAttribute("data-container", "tch-booking-container");
+sc.onerror = () => setFailed(true);
 box.appendChild(sc);
-return () => { box.innerHTML = ""; };
+const t = setTimeout(() => { if (!box.querySelector("iframe")) setFailed(true); }, 8000);
+return () => {
+clearTimeout(t);
+box.innerHTML = "";
+const ifr = document.getElementById("booking-iframe");
+if (ifr && ifr.parentNode) ifr.parentNode.removeChild(ifr);
+};
 }, [propertyId]);
-return <div ref={boxRef} style={{ minHeight: "120px" }} />;
+return (
+<div>
+<div ref={boxRef} style={{ minHeight: "120px" }} />
+{failed && (
+<div style={{ textAlign: "center", padding: "24px 12px", fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "13px", color: WARM, lineHeight: "1.7" }}>
+The booking calendar isn’t loading right now. Please get in touch and we’ll help you book directly.
+<div style={{ marginTop: "14px" }}><FormBtn text="Get In Touch" setPage={setPage} /></div>
+</div>
+)}
+</div>
+);
 }
 function BookDirectPage({ setPage }) {
 const f = "'Futura','Century Gothic',sans-serif";
@@ -945,7 +970,7 @@ fontFamily: f, fontSize: "11px", color: WARM, letterSpacing: "0.5px" }}>{x}</spa
 </div>
 <div style={{ background: WHITE, border: `1px solid ${RULE}`, borderRadius: "24px", padding: "clamp(16px, 3vw, 28px)", minHeight: "560px" }}>
 <div style={{ fontFamily: f, fontSize: "11px", color: TERRA, letterSpacing: "2px", textTransform: "uppercase", fontWeight: "bold", marginBottom: "14px" }}>Check availability &amp; book</div>
-<BookingWidget propertyId={p.id} />
+<BookingWidget propertyId={p.id} setPage={setPage} />
 </div>
 </div>
 </div>
