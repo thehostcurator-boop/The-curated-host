@@ -914,6 +914,26 @@ The booking calendar isn’t loading right now. Please get in touch and we’ll 
 </div>
 );
 }
+function SearchWidget() {
+const boxRef = useRef(null);
+useEffect(() => {
+const box = boxRef.current;
+if (!box) return;
+box.innerHTML = "";
+if (!document.getElementById("tch-search-widget-js")) {
+const sc = document.createElement("script");
+sc.id = "tch-search-widget-js";
+sc.src = "https://hospitable.b-cdn.net/direct-property-search-widget/hospitable-search-widget.prod.js";
+document.head.appendChild(sc);
+}
+const el = document.createElement("hospitable-direct-mps");
+el.setAttribute("identifier", "3f852538-799f-4530-8e05-3aa8f79147d7");
+el.setAttribute("type", "custom");
+box.appendChild(el);
+return () => { box.innerHTML = ""; };
+}, []);
+return <div ref={boxRef} />;
+}
 function BookDirectPage({ setPage }) {
 const f = "'Futura','Century Gothic',sans-serif";
 const props = [
@@ -934,25 +954,45 @@ blurb: "A peaceful ground-floor apartment in a restored Victorian house, with hi
 facts: ["Sleeps 3", "1 bedroom · super king bed", "Off-road parking", "Private garden", "Check-in 3pm · out 10am"],
 },
 ];
-const [sel, setSel] = useState(0);
-const p = props[sel];
+const [sel, setSel] = useState(() => {
+try {
+const id = new URLSearchParams(window.location.search).get("stay");
+const i = props.findIndex(x => x.id === id);
+return i >= 0 ? i : 0;
+} catch (e) { return 0; }
+});
+useEffect(() => {
+try {
+const id = new URLSearchParams(window.location.search).get("stay");
+if (!id) return;
+setTimeout(() => {
+const el = document.getElementById("stay-" + id);
+if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
+}, 500);
+} catch (e) {}
+}, []);
+const pick = (i) => {
+setSel(i);
+setTimeout(() => {
+const el = document.getElementById("stay-" + props[i].id);
+if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
+}, 150);
+};
 return (
 <div className="tch-page">
-<div className="tch-book" style={{ padding: "80px clamp(20px, 8%, 10%) 56px", background: CREAM, borderBottom: `1px solid ${RULE}` }}>
-<div style={{ maxWidth: "980px", margin: "0 auto" }}>
-<div style={{ textAlign: "center", marginBottom: "28px" }}>
+<div style={{ padding: "80px clamp(20px, 8%, 10%) 40px", background: CREAM, borderBottom: `1px solid ${RULE}`, textAlign: "center" }}>
 <SectionLabel text="Book Direct" />
 <Heading center>Stay with The Curated Host.</Heading>
 </div>
-<div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap", marginBottom: "36px" }}>
-{props.map((x, i) => (
-<button key={x.id} onClick={() => setSel(i)} style={{
-padding: "12px 24px", borderRadius: "999px", cursor: "pointer", fontFamily: f, fontSize: "12px",
-letterSpacing: "1.2px", textTransform: "uppercase", fontWeight: "bold",
-background: sel === i ? TERRA : "transparent", color: sel === i ? WHITE : TERRA, border: `1px solid ${TERRA}` }}>{x.name}</button>
-))}
+<div className="tch-book" style={{ padding: "clamp(28px, 4vw, 48px) clamp(20px, 8%, 10%)", background: WHITE }}>
+<div style={{ maxWidth: "980px", margin: "0 auto" }}>
+<div style={{ fontFamily: f, fontSize: "11px", color: TERRA, letterSpacing: "2px", textTransform: "uppercase", fontWeight: "bold", marginBottom: "14px", textAlign: "center" }}>Search all our stays by date</div>
+<SearchWidget />
 </div>
-<div key={p.id}>
+</div>
+{props.map((p, i) => (
+<div key={p.id} id={"stay-" + p.id} className="tch-book" style={{ padding: "clamp(40px, 6vw, 72px) clamp(20px, 8%, 10%)", background: i % 2 === 0 ? SAND : WHITE }}>
+<div style={{ maxWidth: "980px", margin: "0 auto" }}>
 <div style={{ display: "flex", gap: "36px", flexWrap: "wrap", alignItems: "center", marginBottom: "32px" }}>
 <img src={p.image} alt={p.name} style={{ flex: "1 1 340px", minWidth: 0, maxWidth: "100%", width: "100%", aspectRatio: "4 / 3",
 objectFit: "cover", borderRadius: "24px", border: `1px solid ${RULE}`, display: "block" }} />
@@ -960,21 +1000,28 @@ objectFit: "cover", borderRadius: "24px", border: `1px solid ${RULE}`, display: 
 <SectionLabel text={p.area} />
 <Heading>{p.name}</Heading>
 <p style={{ fontFamily: f, fontSize: "14px", color: BODY, lineHeight: "1.85", marginBottom: "20px" }}>{p.blurb}</p>
-<div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+<div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: sel === i ? 0 : "24px" }}>
 {p.facts.map((x, j) => (
-<span key={j} style={{ padding: "6px 14px", background: WHITE, border: `1px solid ${RULE}`, borderRadius: "999px",
+<span key={j} style={{ padding: "6px 14px", background: i % 2 === 0 ? WHITE : CREAM, border: `1px solid ${RULE}`, borderRadius: "999px",
 fontFamily: f, fontSize: "11px", color: WARM, letterSpacing: "0.5px" }}>{x}</span>
 ))}
 </div>
+{sel !== i && (
+<button onClick={() => pick(i)} style={{
+padding: "14px 30px", background: TERRA, border: "none", borderRadius: "999px", cursor: "pointer",
+fontFamily: f, fontSize: "12px", letterSpacing: "1.5px", textTransform: "uppercase", color: WHITE, fontWeight: "bold" }}>Check availability &amp; book</button>
+)}
 </div>
 </div>
-<div style={{ background: WHITE, border: `1px solid ${RULE}`, borderRadius: "24px", padding: "clamp(16px, 3vw, 28px)", minHeight: "560px" }}>
+{sel === i && (
+<div style={{ background: i % 2 === 0 ? WHITE : CREAM, border: `1px solid ${RULE}`, borderRadius: "24px", padding: "clamp(16px, 3vw, 28px)", minHeight: "560px" }}>
 <div style={{ fontFamily: f, fontSize: "11px", color: TERRA, letterSpacing: "2px", textTransform: "uppercase", fontWeight: "bold", marginBottom: "14px" }}>Check availability &amp; book</div>
 <BookingWidget propertyId={p.id} setPage={setPage} />
 </div>
+)}
 </div>
 </div>
-</div>
+))}
 <div style={{ padding: "clamp(40px, 6vw, 72px) clamp(20px, 8%, 10%)", background: DARK, textAlign: "center" }}>
 <Heading light center>Questions before you book?</Heading>
 <p style={{ fontFamily: f, fontSize: "14px", color: "rgba(255,255,255,0.6)", marginBottom: "32px", maxWidth: "480px", marginLeft: "auto", marginRight: "auto" }}>
@@ -2204,7 +2251,13 @@ return () => { io.disconnect(); mo.disconnect(); };
 }
 // ── APP───────────────────────────────────────────────────────────────────────
 export default function App() {
-const [page, setPage] = useState("Home");
+const [page, setPage] = useState(() => {
+try {
+const q = new URLSearchParams(window.location.search);
+if (q.get("stay") || window.location.hash === "#book") return "Book Direct";
+} catch (e) {}
+return "Home";
+});
 useScrollReveal(page);
 const changePage = (p) => {
 setPage(p);
