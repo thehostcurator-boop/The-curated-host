@@ -91,7 +91,7 @@ kw: "home start welcome superhost reviews thuis" },
 blurb: "Airbnb co-hosting, services, pricing and where we operate",
 kw: "property management airbnb co-hosting cohosting services pricing fees commission essential full-service portfolio guest messaging revenue cleaning turnover maintenance netherlands uk europe usa us united states america where we operate how it works beheer verhuur vastgoed tarieven prijzen kosten schoonmaak onderhoud" },
 { title: "Book Direct", page: "Book Direct",
-blurb: "Book our homes directly with the host",
+blurb: "Book our homes directly",
 kw: "book direct stay bournemouth boscombe alum chine maisonette victorian retreat holiday accommodation airbnb booking" },
 { title: "Guest Handbooks", page: "Guest Handbooks",
 blurb: "Professionally designed guest handbooks for your property",
@@ -602,7 +602,7 @@ style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} 
 display: "flex", alignItems: "center", justifyContent: "center", gap: "clamp(10px, 2vw, 24px)", flexWrap: "wrap", textAlign: "center" }}>
 <span style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "clamp(12px, 1.4vw, 14px)", color: BODY, letterSpacing: "0.3px" }}>
 <span style={{ color: TERRA, fontWeight: "bold", letterSpacing: "2px", textTransform: "uppercase", fontSize: "11px", marginRight: "12px" }}>Book Direct</span>
-Stay in one of our own homes, with the host.</span>
+Book one of our homes directly, no middleman.</span>
 <button className="tch-pillbtn" onClick={() => setPage("Book Direct")} style={{ padding: "10px 24px", background: TERRA, border: "none", cursor: "pointer",
 fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "11px", letterSpacing: "1.5px", textTransform: "uppercase", color: WHITE, fontWeight: "bold", whiteSpace: "nowrap" }}>Check availability →</button>
 </div>
@@ -683,7 +683,7 @@ marginTop: "4px" }}>Airbnb Status</div>
 <SectionLabel text="Book Direct" />
 <Heading center>Stay in one of our own homes.</Heading>
 <p style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "14px", color: WARM, lineHeight: "1.8", maxWidth: "520px", margin: "0 auto" }}>
-Homes we run ourselves, to the same standard as the properties we manage for others. Book direct with the host.
+Homes we run ourselves, to the same standard as the properties we manage for others. Book direct with us.
 </p>
 </div>
 <div style={{ display: "flex", gap: "22px", flexWrap: "wrap" }}>
