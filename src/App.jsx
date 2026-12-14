@@ -950,10 +950,12 @@ about: [
 amenities: ["Private entrance", "Private parking", "Fast fibre WiFi", "Fully equipped kitchen", "Dishwasher", "Coffee machine", "Washing machine", "Bath with overhead shower", "Heating", "TV", "Workspace with extra screen", "Patio and outdoor seating", "BBQ area", "Beach access", "High chair and cot", "Hair dryer and iron", "Bed linen provided", "Smoke and CO alarms", "Fire extinguisher", "First-aid kit"],
 rules: ["No smoking", "No pets", "No events", "Children and infants welcome"],
 photos: mkPhotos("2572319", [
-"3q12zC5tnYrMjIVfCNZ6WuolqBs4oLEQGlqo7WO5","PiUqzhJEoO2WzLiaWPrvCzaRSyl0B15tEr912Bl8","41unkUWqwZwl6ubSYHDJ5Z8Rd1ooZV3oAZD6f4EQ","gKbHkM4OPEYrIFu63uTbdKalF4b6XgL0oaifEyex","tZzdMWM91LMaUO2LEBLX4ZmU2tMrf2Wsj67uvj66","B4UQTNS31wLewBj0v511FPNP9ZYSvO1rNwjOIeBt","choFUF7bdlX9Yr2iG0n6iUD3LUZZvyd4YAaBkOBt","NCShxtCDEOcDWhPGbcgEaAtNDlxf52PFNlA0qfoo","Yhl7g4fVmrLkFBy2bcTLNmefV7lVppXK9ormllv4","mrpOO2xrVcrbMUbaxAZcyfm0a3ZmefZo6f7KZjTL","TDxD68ICUqeUViVV45AInGiTodKJQYSccMoT5b6X","10LNbFUDN3c76nGl0zejMXhpJtQ43UUCxdXAoQVR","0GOFk2cA6mQwZ8M335JD5oyDDpoEGJg4Wjk5FIIc","Mq6ooiQWTK09DnRNNjDMwqffkn2103lYonvNFUD1","hdCiFS52w3CC38tPlzL9FYi98ncxkSjgOvE0XTo8","my6tJbCXTaOSXmcWkicnRRRFU2oYmG4cbz12oAjk",
+"3q12zC5tnYrMjIVfCNZ6WuolqBs4oLEQGlqo7WO5","PiUqzhJEoO2WzLiaWPrvCzaRSyl0B15tEr912Bl8","41unkUWqwZwl6ubSYHDJ5Z8Rd1ooZV3oAZD6f4EQ","gKbHkM4OPEYrIFu63uTbdKalF4b6XgL0oaifEyex","tZzdMWM91LMaUO2LEBLX4ZmU2tMrf2Wsj67uvj66","B4UQTNS31wLewBj0v511FPNP9ZYSvO1rNwjOIeBt","choFUF7bdlX9Yr2iG0n6iUD3LUZZvyd4YAaBkOBt","NCShxtCDEOcDWhPGbcgEaAtNDlxf52PFNlA0qfoo","Yhl7g4fVmrLkFBy2bcTLNmefV7lVppXK9ormllv4","mrpOO2xrVcrbMUbaxAZcyfm0a3ZmefZo6f7KZjTL","TDxD68ICUqeUViVV45AInGiTodKJQYSccMoT5b6X","10LNbFUDN3c76nGl0zejMXhpJtQ43UUCxdXAoQVR","0GOFk2cA6mQwZ8M335JD5oyDDpoEGJg4Wjk5FIIc","Mq6ooiQWTK09DnRNNjDMwqffkn2103lYonvNFUD1","hdCiFS52w3CC38tPlzL9FYi98ncxkSjgOvE0XTo8","my6tJbCXTaOSXmcWkicnRRRFU2oYmG4cbz12oAjk","mQl3dSQXLY11E6cuoQqt9r8512PtJGE2hrHg6TzL","ei4mBbtEK6g0etF5uj2VRJqIuOAkl5KhBFzV2Hhm","ySBzDjN4WbRHFLDsUeChQSrjAP2lZSXD3BsZyuTp",
 ["oyoHtNyBz4RRAGoRmmUzHqS5oQhswnB7GCkOphJJ","The beaches of Bournemouth bring the coast to life in summer."],
 ["ZdirOrImmGCdjn4Gih8YfpPfGl2zCfxhnE1cm6K6","The iconic Boscombe Pier, a 7-minute walk from the Maisonette."],
 ["7bZqm4QyqdVdkDE6SRbqwIEDiW5ZnIOSVgDJdcdc","Boscanova, just around the corner, for brunch and coffee on the terrace."],
+["rDQZ2CoLJeEMzo97nxELi2DAIm7UTj2rH4FgK24O","The road the Maisonette is on."],
+"LwUGhk8qXhH2vl5UQ7h0qphHqDf7v8FspFeUe0Yt","lTQXdKtWhGCaqT9f9lUOzTmUrrkdZH3qOJ8cIMTl","3joNJCaXzaPmjPQvq8gFTI1Cvt2RrKC0WPmFgxZW","U62SVSwWvwhf4Iw4cXmDdGE9rLjUqtLjozknwvCE","RpmmT9LClZTuYOvtlYmk3CqRsOMEBYjnK4BofOew","RB83NdsgZ2Oq6CPcaIObiq45u5iDST90nklaVs73","JfYSJdOZb4vPaHbb1001IpOkOj6ZVdLEK1qBksvE","jiYRfdJ8BKlm3wo5shMeWxwGG4vM2enFgWDkWnWi","ZNVTF2D6pRnwFgfmQfZDUg6xGrQJevCDhmzJQkBI",
 ]),
 },
 {
@@ -973,7 +975,7 @@ about: [
 amenities: ["Private garden", "Woodland path to the beach", "Off-road parking", "WiFi", "Fully equipped kitchen", "Dishwasher", "Washing machine", "Nespresso machine", "Bath and shower", "55-inch Smart TV", "Heating", "Workspace", "BBQ area and outdoor dining", "High chair and cot", "Hair dryer and iron", "Bed linen provided", "Smoke and CO alarms", "First-aid kit"],
 rules: ["No smoking", "No pets", "No events"],
 photos: mkPhotos("2572320", [
-"JleMCPYsAxA6HtSKViY8BLZHhYWMAWt32UvQ55td","PYHNtI2ueoCw7ZD2ETJncwKQfInpQG6xpxjkQglH","wOPTdrHUv8adsd8zoKmpb8VpY2QDOurYYootJvV5","vuGqPpoLONFkgbqsINiMWE3BcrLdaDGIENjcAqqe","VpPyzwPpKXJiYgcpZDWyfnNjhWtwysa0UzexPHjV","wa7S3pmcDz4xkGkzPiZ9uBsvv8rCBJooaoyoSN3O","DrtzJCZivlRb3ayrgrdrmGaVQDohBuYdPzXUF6SP","G0Leyh0s1al7lG5J4V1uVqfIB4LDWN9yVhPeg79V","aKUWLCLwgUQ8NQudk2w8CHaGXfxw0eIoFrgnjAt6","AmUBPjnl8UVfXOaBHhVGkWHpR5wFFTWeJLQ6yV6W","yMW2ZwLG61pCkF5IqBnq8aoUWU0Rcz5YAWe9PBYy","00k8Oayv34erPOqtKrMjJS4z7oxfu6Myk1ZZq7qH","Wu7tiuVteEsnwoPMvAkYVTbbR6baIJ7gDOf0QOCw","JXrvuFktdTgjSkGySCW5dMdKlT7uuCWQdTd18f6D","Oq48QDpOE9d8vNnO14NDsP9rXq1KwUPFqD5ZLcRX","t0hrOhrrTpn5x180j8dsZmMvn6KBiAxjrpmSNEsm","XtPFSp7t2hAKxCJ5muy3jU5XTGYi2NMyhOUkukIa","8SsbPcxLztvWPVw892kf9TS60SlxhF0yRB7Pp2Lr","oKsmNzPBXeHwZoz9Bxa6ZfFwMCUyEDy00JcoteEM","v1EbksnyhaIA6I4nA3eJssZC4YXIFckWqZc0uvEi","FrLv3LghRgFJ5u52UZX4i1MPYchxQO4boZkVpeQI","TV0UnLsi2uui8zzOKBDtEjgpdOqkRaQRqRYr6YoX",
+"JleMCPYsAxA6HtSKViY8BLZHhYWMAWt32UvQ55td","wOPTdrHUv8adsd8zoKmpb8VpY2QDOurYYootJvV5","vuGqPpoLONFkgbqsINiMWE3BcrLdaDGIENjcAqqe","VpPyzwPpKXJiYgcpZDWyfnNjhWtwysa0UzexPHjV","wa7S3pmcDz4xkGkzPiZ9uBsvv8rCBJooaoyoSN3O","DrtzJCZivlRb3ayrgrdrmGaVQDohBuYdPzXUF6SP","G0Leyh0s1al7lG5J4V1uVqfIB4LDWN9yVhPeg79V","aKUWLCLwgUQ8NQudk2w8CHaGXfxw0eIoFrgnjAt6","AmUBPjnl8UVfXOaBHhVGkWHpR5wFFTWeJLQ6yV6W","yMW2ZwLG61pCkF5IqBnq8aoUWU0Rcz5YAWe9PBYy","00k8Oayv34erPOqtKrMjJS4z7oxfu6Myk1ZZq7qH","Wu7tiuVteEsnwoPMvAkYVTbbR6baIJ7gDOf0QOCw","JXrvuFktdTgjSkGySCW5dMdKlT7uuCWQdTd18f6D","Oq48QDpOE9d8vNnO14NDsP9rXq1KwUPFqD5ZLcRX","t0hrOhrrTpn5x180j8dsZmMvn6KBiAxjrpmSNEsm","XtPFSp7t2hAKxCJ5muy3jU5XTGYi2NMyhOUkukIa","8SsbPcxLztvWPVw892kf9TS60SlxhF0yRB7Pp2Lr","oKsmNzPBXeHwZoz9Bxa6ZfFwMCUyEDy00JcoteEM","v1EbksnyhaIA6I4nA3eJssZC4YXIFckWqZc0uvEi","FrLv3LghRgFJ5u52UZX4i1MPYchxQO4boZkVpeQI","TV0UnLsi2uui8zzOKBDtEjgpdOqkRaQRqRYr6YoX","OS8NqvQSmbtmTSmIhzVGdJfWZtOaQaMojY7WqRPv","n3W1vpsQGbR2cJqqEIqzSQja5aro1KzBI08PLwRP","UBaWtRIK9NaWQxEJBkUwad92C60h62kCN7wlB3qk","x2R0Giq95KRVhx1qqsKDYgRoS3vsHtjSDWYiUz5P","PYafRmpt1c32qGswwh0YSJA6w0iL9fhTZWKNnoR8","PYHNtI2ueoCw7ZD2ETJncwKQfInpQG6xpxjkQglH","jMHM7Sw8snYeduUa5SohAD3pXoBseflXPqyf3sme","V65gM3k7bU2fpAkUNUT46yPDKpKb7YdOaostylwO","OuslYrou2JE1BneCvo25aa74TmbS2zGqmECa9gJ9","BrljtwqszU3rxcMin8DLLvtHedG5Kdq1zEoLSPkE","yq4Y0uyOu23fS3mgKMYusNRxnwu6Eh1p9KUVQJRs","RpANXFSqO7j2ZGoc0SZPDmm36XCRmMsgGu8SYcZo","i8gIgBccIbH9bn06FkUW9uH4UZwmdTAvfGphXYMK","Rm2r1ikNtp3VpymXDEu5DwzZU7MEGTNCzVB7pC3Y","QQfKgvJkwnEu9FZfm1YItq7oidsqLxYOKKZiq3Ky","olkKgGtfZ0DdOqsipZnfHs1mVTmQtKbP46YPug4X","s2PjTVqAiLKUmhNn0N75KiCofv8LSkQuMywf1vWI","5csBEcZqK4w3tgdgKz8vB1BgNOhuoD9vCOEIPwo7","nnBucwzB72pfBVhqyNqI6EGFTa6RSDZLKaVm5C3p","MXxr9wKGQKRtFmuTujNFRP60Mu2UqkpQsANHIF4Q","L90ybHqUb5g3rBSSKepAE7ewdN6wzAAuO9ZnBqJs","dq5PcSydb00iHwiOvReCuZvS9gZ0cC2qgNZuzSb8","itCueMJ3pvSceoBxSmVP9QOfTRO1AyHNYP0GLyI4","9jqSekIZtndsYLKiptd3e1fBXf3qu07OPUD02LV0","aVkzyzl21DDwT41ZLBQZEnbwEGCgvPMz1HY25ryx","C8emn1gTHO87DtiROThiDYKIUgLZidIHsNLOd4VZ","7aNB0sKOq3DUmP21brrfxLmOEnjmkYvynSyldbtb","68fnZJktK7GFer9RAsSmhSPS8guXwtzcV5jKDnsd","KXWekT41sKuShOUXDLRgSk8V5svmXKivTpk5cuFj","qaxe0qmgrh2o5GEvCb4SFONmEy5DpwbWtYNWMoBM","oQPZeZN5nBIgyhZ6tR1YkLj2gOCOP8wTEbsxlzIH","xQqaWj7OaN5LshQkq02RY8c9lrtoqkzeUC0gFz7V","G6bLtbhYhq5CHGEWLvfp2p7YjvQzfAD5TlJj2L85","GBd18TjnlVN2dSO2e1zQKnCPKwGKJAhGKj4p6HeK",
 ]),
 },
 ];
@@ -1039,30 +1041,52 @@ return (
 }
 function BookDirectPage({ setPage }) {
 const f = "'Futura','Century Gothic',sans-serif";
+const [lb, setLb] = useState(null);
+useEffect(() => {
+try {
+const id = new URLSearchParams(window.location.search).get("book");
+if (!id) return;
+setTimeout(() => {
+const el = document.getElementById("stay-" + id);
+if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
+}, 600);
+} catch (e) {}
+}, []);
 return (
 <div className="tch-page">
 <div style={{ padding: "80px clamp(20px, 8%, 10%) 40px", background: CREAM, borderBottom: `1px solid ${RULE}`, textAlign: "center" }}>
 <SectionLabel text="Book Direct" />
 <Heading center>Stay with The Curated Host.</Heading>
 <p style={{ fontFamily: f, fontSize: "14px", color: WARM, lineHeight: "1.8", maxWidth: "560px", margin: "0 auto" }}>
-Two beachside homes in Bournemouth. Choose one to see all the photos, the details and live availability.
+Two beachside homes in Bournemouth. Pick your dates below, or open a stay for the full details.
 </p>
 </div>
-<div style={{ padding: "clamp(32px, 5vw, 56px) clamp(20px, 8%, 10%)", background: WHITE }}>
-<div style={{ maxWidth: "1000px", margin: "0 auto", display: "flex", gap: "28px", flexWrap: "wrap" }}>
-{STAYS.map(st => (
-<div key={st.id} data-reveal onClick={() => setPage("Stay:" + st.id)} style={{ flex: "1 1 400px", minWidth: 0, cursor: "pointer", background: CREAM, border: `1px solid ${RULE}`, borderRadius: "24px", overflow: "hidden" }}>
-<PhotoCarousel photos={st.photos.slice(0, 8)} aspect="4 / 3" radius="0" compact />
-<div style={{ padding: "22px 24px 26px" }}>
-<div style={{ fontFamily: f, fontSize: "10px", color: WARM, letterSpacing: "2px", textTransform: "uppercase", marginBottom: "8px" }}>{st.area}</div>
-<div style={{ fontFamily: f, fontSize: "20px", fontWeight: "bold", color: TERRA, marginBottom: "10px" }}>{st.name}</div>
-<div style={{ fontFamily: f, fontSize: "13px", color: BODY, lineHeight: "1.7", marginBottom: "14px" }}>{st.tagline}. {st.facts.slice(0, 2).join(" · ")}.</div>
-<span style={{ display: "inline-block", padding: "11px 24px", background: TERRA, borderRadius: "999px", color: WHITE, fontFamily: f, fontSize: "11px", letterSpacing: "1.5px", textTransform: "uppercase", fontWeight: "bold" }}>View &amp; book →</span>
+{STAYS.map((st, i) => (
+<div key={st.id} id={"stay-" + st.id} className="tch-book" style={{ padding: "clamp(36px, 5vw, 64px) clamp(16px, 6%, 8%)", background: i % 2 === 0 ? SAND : WHITE }}>
+<div style={{ maxWidth: "1040px", margin: "0 auto" }}>
+<div style={{ display: "flex", gap: "32px", flexWrap: "wrap", alignItems: "center", marginBottom: "28px" }}>
+<div style={{ flex: "1 1 420px", minWidth: 0 }}>
+<PhotoCarousel photos={st.photos} aspect="4 / 3" radius="24px" onOpen={(k) => setLb({ id: st.id, k })} />
+</div>
+<div style={{ flex: "1 1 340px", minWidth: 0 }}>
+<SectionLabel text={st.area} />
+<Heading>{st.name}</Heading>
+<p style={{ fontFamily: f, fontSize: "14px", color: BODY, lineHeight: "1.85", marginBottom: "18px" }}>{st.blurb}</p>
+<div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "22px" }}>
+{st.facts.map((x, j) => (
+<span key={j} style={{ padding: "6px 14px", background: i % 2 === 0 ? WHITE : CREAM, border: `1px solid ${RULE}`, borderRadius: "999px", fontFamily: f, fontSize: "11px", color: WARM, letterSpacing: "0.5px" }}>{x}</span>
+))}
+</div>
+<button onClick={() => setPage("Stay:" + st.id)} style={{ padding: "12px 26px", background: "transparent", border: `1px solid ${TERRA}`, borderRadius: "999px", cursor: "pointer", fontFamily: f, fontSize: "11px", letterSpacing: "1.5px", textTransform: "uppercase", color: TERRA, fontWeight: "bold" }}>Full details &amp; all photos →</button>
+</div>
+</div>
+<div style={{ background: i % 2 === 0 ? WHITE : CREAM, border: `1px solid ${RULE}`, borderRadius: "24px", padding: "clamp(16px, 3vw, 28px)" }}>
+<div style={{ fontFamily: f, fontSize: "11px", color: TERRA, letterSpacing: "2px", textTransform: "uppercase", fontWeight: "bold", marginBottom: "14px" }}>Check availability &amp; book</div>
+<BookingWidget propertyId={st.id} />
+</div>
 </div>
 </div>
 ))}
-</div>
-</div>
 <div style={{ padding: "clamp(40px, 6vw, 72px) clamp(20px, 8%, 10%)", background: DARK, textAlign: "center" }}>
 <Heading light center>Questions before you book?</Heading>
 <p style={{ fontFamily: f, fontSize: "14px", color: "rgba(255,255,255,0.6)", marginBottom: "32px", maxWidth: "480px", marginLeft: "auto", marginRight: "auto" }}>
@@ -1070,6 +1094,7 @@ Longer stay, a special occasion or something to check? Just ask.
 </p>
 <FormBtn text="Get In Touch" setPage={setPage} />
 </div>
+{lb && <Lightbox photos={STAYS.find(x => x.id === lb.id).photos} start={lb.k} onClose={() => setLb(null)} />}
 </div>
 );
 }
