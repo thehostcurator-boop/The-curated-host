@@ -873,66 +873,62 @@ letterSpacing: "1.5px", textTransform: "uppercase", color: TERRA,
 </div>
 );
 }
-function BookingWidget({ propertyId, setPage }) {
-const boxRef = useRef(null);
-const [failed, setFailed] = useState(false);
+function BookingWidget({ propertyId }) {
+const ifrRef = useRef(null);
+const [height, setHeight] = useState(900);
+const SITE = "a375e088-b45c-4f79-8aa7-cf031afa5512";
+const BASE = "https://booking.hospitable.com";
+let qs = "parentRedirect=1&theme=multi";
+try {
+const cur = new URLSearchParams(window.location.search);
+["checkin", "checkout", "adults", "children", "infants", "pets", "locale"].forEach(k => {
+if (cur.get(k)) qs += "&" + k + "=" + encodeURIComponent(cur.get(k));
+});
+} catch (e) {}
+const src = BASE + "/widget/" + SITE + "/" + propertyId + "?" + qs;
 useEffect(() => {
-const box = boxRef.current;
-if (!box) return;
-setFailed(false);
-box.innerHTML = "";
-const old = document.getElementById("booking-iframe");
-if (old && old.parentNode) old.parentNode.removeChild(old);
-const holder = document.createElement("div");
-holder.id = "tch-booking-container";
-box.appendChild(holder);
-const sc = document.createElement("script");
-sc.src = "https://cdn.hsptb.com/direct-booking-widget/widget-loader.prod.js";
-sc.setAttribute("data-site-uuid", "a375e088-b45c-4f79-8aa7-cf031afa5512");
-sc.setAttribute("data-property-id", propertyId);
-sc.setAttribute("data-theme", "multi");
-sc.setAttribute("data-container", "tch-booking-container");
-sc.onerror = () => setFailed(true);
-box.appendChild(sc);
-const t = setTimeout(() => { if (!box.querySelector("iframe")) setFailed(true); }, 8000);
-return () => {
-clearTimeout(t);
-box.innerHTML = "";
-const ifr = document.getElementById("booking-iframe");
-if (ifr && ifr.parentNode) ifr.parentNode.removeChild(ifr);
+const findBookUrl = (v, depth = 0) => {
+if (depth > 4 || v == null) return null;
+if (typeof v === "string") {
+try {
+const u = new URL(v);
+if (u.protocol === "https:" && u.origin === BASE && u.pathname.indexOf("/book/") === 0) return u.href;
+} catch (e) {}
+return null;
+}
+if (typeof v === "object") {
+for (const k of Object.keys(v)) { const r = findBookUrl(v[k], depth + 1); if (r) return r; }
+}
+return null;
 };
-}, [propertyId]);
-return (
-<div>
-<div ref={boxRef} style={{ minHeight: "120px" }} />
-{failed && (
-<div style={{ textAlign: "center", padding: "24px 12px", fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "13px", color: WARM, lineHeight: "1.7" }}>
-The booking calendar isn’t loading right now. Please get in touch and we’ll help you book directly.
-<div style={{ marginTop: "14px" }}><FormBtn text="Get In Touch" setPage={setPage} /></div>
-</div>
-)}
-</div>
-);
+const onMsg = (e) => {
+const ifr = ifrRef.current;
+if (!ifr || e.source !== ifr.contentWindow || e.origin !== BASE) return;
+const d = e.data;
+if (d && typeof d.iframeHeight === "number" && isFinite(d.iframeHeight)) { setHeight(d.iframeHeight); return; }
+if (d === "GET_HOSPITABLE_LANGUAGE" || (d && d.type === "GET_HOSPITABLE_LANGUAGE")) {
+ifr.contentWindow.postMessage({ type: "SET_HOSPITABLE_LANGUAGE", language: (navigator.language || "en").slice(0, 2) }, BASE);
+return;
 }
-function SearchWidget() {
-const boxRef = useRef(null);
-useEffect(() => {
-const box = boxRef.current;
-if (!box) return;
-box.innerHTML = "";
-if (!document.getElementById("tch-search-widget-js")) {
-const sc = document.createElement("script");
-sc.id = "tch-search-widget-js";
-sc.src = "https://hospitable.b-cdn.net/direct-property-search-widget/hospitable-search-widget.prod.js";
-document.head.appendChild(sc);
+const str = (() => { try { return JSON.stringify(d); } catch (er) { return ""; } })();
+if (str.indexOf("hospitable_widget_redirect") !== -1) {
+const url = findBookUrl(d);
+if (url) window.location.href = url;
 }
-const el = document.createElement("hospitable-direct-mps");
-el.setAttribute("identifier", "3f852538-799f-4530-8e05-3aa8f79147d7");
-el.setAttribute("type", "custom");
-box.appendChild(el);
-return () => { box.innerHTML = ""; };
+};
+window.addEventListener("message", onMsg);
+return () => window.removeEventListener("message", onMsg);
 }, []);
-return <div ref={boxRef} />;
+return (
+<iframe
+ref={ifrRef}
+src={src}
+title="Booking Widget"
+frameBorder="0"
+sandbox="allow-top-navigation allow-scripts allow-same-origin"
+style={{ width: "100%", maxWidth: "100%", height: height + "px", border: "none", display: "block" }}
+/>
+);
 }
 function BookDirectPage({ setPage }) {
 const f = "'Futura','Century Gothic',sans-serif";
@@ -954,13 +950,6 @@ blurb: "A peaceful ground-floor apartment in a restored Victorian house, with hi
 facts: ["Sleeps 3", "1 bedroom · super king bed", "Off-road parking", "Private garden", "Check-in 3pm · out 10am"],
 },
 ];
-const [sel, setSel] = useState(() => {
-try {
-const id = new URLSearchParams(window.location.search).get("stay");
-const i = props.findIndex(x => x.id === id);
-return i >= 0 ? i : 0;
-} catch (e) { return 0; }
-});
 useEffect(() => {
 try {
 const id = new URLSearchParams(window.location.search).get("stay");
@@ -968,27 +957,14 @@ if (!id) return;
 setTimeout(() => {
 const el = document.getElementById("stay-" + id);
 if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
-}, 500);
+}, 600);
 } catch (e) {}
 }, []);
-const pick = (i) => {
-setSel(i);
-setTimeout(() => {
-const el = document.getElementById("stay-" + props[i].id);
-if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
-}, 150);
-};
 return (
 <div className="tch-page">
 <div style={{ padding: "80px clamp(20px, 8%, 10%) 40px", background: CREAM, borderBottom: `1px solid ${RULE}`, textAlign: "center" }}>
 <SectionLabel text="Book Direct" />
 <Heading center>Stay with The Curated Host.</Heading>
-</div>
-<div className="tch-book" style={{ padding: "clamp(28px, 4vw, 48px) clamp(20px, 8%, 10%)", background: WHITE }}>
-<div style={{ maxWidth: "980px", margin: "0 auto" }}>
-<div style={{ fontFamily: f, fontSize: "11px", color: TERRA, letterSpacing: "2px", textTransform: "uppercase", fontWeight: "bold", marginBottom: "14px", textAlign: "center" }}>Search all our stays by date</div>
-<SearchWidget />
-</div>
 </div>
 {props.map((p, i) => (
 <div key={p.id} id={"stay-" + p.id} className="tch-book" style={{ padding: "clamp(40px, 6vw, 72px) clamp(20px, 8%, 10%)", background: i % 2 === 0 ? SAND : WHITE }}>
@@ -1000,25 +976,18 @@ objectFit: "cover", borderRadius: "24px", border: `1px solid ${RULE}`, display: 
 <SectionLabel text={p.area} />
 <Heading>{p.name}</Heading>
 <p style={{ fontFamily: f, fontSize: "14px", color: BODY, lineHeight: "1.85", marginBottom: "20px" }}>{p.blurb}</p>
-<div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: sel === i ? 0 : "24px" }}>
+<div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
 {p.facts.map((x, j) => (
 <span key={j} style={{ padding: "6px 14px", background: i % 2 === 0 ? WHITE : CREAM, border: `1px solid ${RULE}`, borderRadius: "999px",
 fontFamily: f, fontSize: "11px", color: WARM, letterSpacing: "0.5px" }}>{x}</span>
 ))}
 </div>
-{sel !== i && (
-<button onClick={() => pick(i)} style={{
-padding: "14px 30px", background: TERRA, border: "none", borderRadius: "999px", cursor: "pointer",
-fontFamily: f, fontSize: "12px", letterSpacing: "1.5px", textTransform: "uppercase", color: WHITE, fontWeight: "bold" }}>Check availability &amp; book</button>
-)}
 </div>
 </div>
-{sel === i && (
-<div style={{ background: i % 2 === 0 ? WHITE : CREAM, border: `1px solid ${RULE}`, borderRadius: "24px", padding: "clamp(16px, 3vw, 28px)", minHeight: "560px" }}>
+<div style={{ background: i % 2 === 0 ? WHITE : CREAM, border: `1px solid ${RULE}`, borderRadius: "24px", padding: "clamp(16px, 3vw, 28px)" }}>
 <div style={{ fontFamily: f, fontSize: "11px", color: TERRA, letterSpacing: "2px", textTransform: "uppercase", fontWeight: "bold", marginBottom: "14px" }}>Check availability &amp; book</div>
-<BookingWidget propertyId={p.id} setPage={setPage} />
+<BookingWidget propertyId={p.id} />
 </div>
-)}
 </div>
 </div>
 ))}
