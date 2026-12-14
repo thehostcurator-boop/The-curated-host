@@ -91,7 +91,7 @@ kw: "home start welcome superhost reviews thuis" },
 blurb: "Airbnb co-hosting, services, pricing and where we operate",
 kw: "property management airbnb co-hosting cohosting services pricing fees commission essential full-service portfolio guest messaging revenue cleaning turnover maintenance netherlands uk europe usa us united states america where we operate how it works beheer verhuur vastgoed tarieven prijzen kosten schoonmaak onderhoud" },
 { title: "Book Direct", page: "Book Direct",
-blurb: "Book our Bournemouth beachside stays directly",
+blurb: "Book our homes directly with the host",
 kw: "book direct stay bournemouth boscombe alum chine maisonette victorian retreat holiday accommodation airbnb booking" },
 { title: "Guest Handbooks", page: "Guest Handbooks",
 blurb: "Professionally designed guest handbooks for your property",
@@ -256,9 +256,14 @@ flexDirection: "column", gap: "6px", padding: "10px",
 </button>
 ) : (
 <div style={{ display: "flex", gap: "2px", alignItems: "center", flexWrap: "nowrap" }}>
-{mainLinks.map(l => (
-<button key={l} onClick={() => setPage(l)} style={linkStyle(page === l || (l === "Book Direct" && page.indexOf("Stay:") === 0))}>{l}</button>
-))}
+{mainLinks.map(l => {
+const act = page === l || (l === "Book Direct" && page.indexOf("Stay:") === 0);
+if (l === "Book Direct") return (
+<button key={l} onClick={() => setPage(l)} style={{ ...linkStyle(false), padding: "8px 14px", margin: "0 4px", borderRadius: "999px",
+border: `1px solid ${TERRA}`, background: act ? TERRA : "rgba(160,120,42,0.08)", color: act ? WHITE : TERRA, fontWeight: "bold" }}>{l}</button>
+);
+return <button key={l} onClick={() => setPage(l)} style={linkStyle(act)}>{l}</button>;
+})}
 <div ref={pmRef} style={{ position: "relative", flexShrink: 0 }}>
 <button onClick={() => setPmOpen(o => !o)} style={linkStyle(isPmActive)}>
 More <span style={{ fontSize: "10px" }}>{pmOpen ? "▴" : "▾"}</span></button>
@@ -591,6 +596,17 @@ return (
 overflow: "hidden" }}>
 <img src={IMG_BOURNEMOUTH_HUTS_BANNER} alt="Beach huts on the UK coast"
 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+<div style={{ position: "absolute", left: 0, right: 0, bottom: "clamp(10px, 2vw, 22px)", display: "flex", justifyContent: "center", padding: "0 14px" }}>
+<button onClick={() => setPage("Book Direct")} style={{
+display: "flex", alignItems: "center", gap: "clamp(8px, 1.4vw, 16px)", padding: "7px 7px 7px clamp(14px, 2vw, 26px)",
+background: "rgba(255,255,255,0.96)", border: "none", borderRadius: "999px", cursor: "pointer",
+boxShadow: "0 8px 30px rgba(26,22,18,0.28)", maxWidth: "100%" }}>
+<span style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "clamp(11px, 1.5vw, 14px)", color: BODY, letterSpacing: "0.3px", textAlign: "left" }}>
+Looking for a place to stay?</span>
+<span style={{ padding: "clamp(9px, 1.2vw, 12px) clamp(14px, 2vw, 24px)", background: TERRA, color: WHITE, borderRadius: "999px", whiteSpace: "nowrap",
+fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "clamp(10px, 1.2vw, 12px)", letterSpacing: "1.5px", textTransform: "uppercase", fontWeight: "bold" }}>Book direct →</span>
+</button>
+</div>
 </div>
 {/* Hero */}
 <div style={{
@@ -658,6 +674,33 @@ marginTop: "4px" }}>Airbnb Status</div>
 <div style={{ marginTop: "12px" }}>
 <RegionBadge variant="dark" full label="Netherlands, UK & U.S." sub="Where we operate" />
 </div>
+</div>
+</div>
+</div>
+
+{/* Stay with us */}
+<div style={{ padding: "clamp(48px, 7vw, 88px) clamp(20px, 8%, 10%)", background: SAND }}>
+<div style={{ maxWidth: "980px", margin: "0 auto" }}>
+<div style={{ textAlign: "center", marginBottom: "36px" }}>
+<SectionLabel text="Book Direct" />
+<Heading center>Stay in one of our own homes.</Heading>
+<p style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "14px", color: WARM, lineHeight: "1.8", maxWidth: "520px", margin: "0 auto" }}>
+Homes we run ourselves, to the same standard as the properties we manage for others. Book direct with the host.
+</p>
+</div>
+<div style={{ display: "flex", gap: "22px", flexWrap: "wrap" }}>
+{STAYS.map(st => (
+<div key={st.id} data-reveal onClick={() => setPage("Book Direct")} style={{ flex: "1 1 340px", minWidth: 0, cursor: "pointer", background: WHITE, borderRadius: "24px", overflow: "hidden", boxShadow: "0 2px 20px rgba(0,0,0,0.06)" }}>
+<img src={st.photos[0].u} alt={st.name} loading="lazy" style={{ width: "100%", aspectRatio: "16 / 10", objectFit: "cover", display: "block" }} />
+<div style={{ padding: "20px 24px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "14px", flexWrap: "wrap" }}>
+<div style={{ minWidth: 0 }}>
+<div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "10px", color: WARM, letterSpacing: "2px", textTransform: "uppercase", marginBottom: "6px" }}>{st.area}</div>
+<div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "16px", fontWeight: "bold", color: BODY }}>{st.name}</div>
+</div>
+<span style={{ padding: "10px 20px", background: TERRA, color: WHITE, borderRadius: "999px", whiteSpace: "nowrap", fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "11px", letterSpacing: "1.5px", textTransform: "uppercase", fontWeight: "bold" }}>Check dates →</span>
+</div>
+</div>
+))}
 </div>
 </div>
 </div>
@@ -1058,7 +1101,7 @@ return (
 <SectionLabel text="Book Direct" />
 <Heading center>Stay with The Curated Host.</Heading>
 <p style={{ fontFamily: f, fontSize: "14px", color: WARM, lineHeight: "1.8", maxWidth: "560px", margin: "0 auto" }}>
-Two beachside homes in Bournemouth. Pick your dates below, or open a stay for the full details.
+Our own homes, bookable direct. Pick your dates below, or open a stay for the full details.
 </p>
 </div>
 {STAYS.map((st, i) => (
