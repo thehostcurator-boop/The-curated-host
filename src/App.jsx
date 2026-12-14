@@ -16,6 +16,7 @@ const IMG_INTERIOR_QR = "/handbook-interior-qr.jpg";
 const IMG_INTERIOR_HEATING = "/handbook-interior-heating.jpg";
 const IMG_STUDIO_ROOM = "/handbook-studio-room.jpg";
 const IMG_STUDIO_COVER = "/handbook-studio-cover.jpg";
+const IMG_MAISONNETTE_COLLAGE = "/handbook-maisonnette-collage.jpg";
 const IMG_MCK_COVER = "/handbook-mck-cover.jpg";
 const IMG_MCK_OPEN = "/handbook-mck-open.jpg";
 const IMG_MCK_GARDEN = "/handbook-mck-garden.jpg";
@@ -1595,6 +1596,16 @@ border: "none", borderRadius: "999px", cursor: "pointer", fontFamily: svgFont, f
 textTransform: "uppercase", color: fg, fontWeight: "bold", boxShadow: "0 8px 24px rgba(26,22,18,0.18)", ...extra }}>Order a Handbook →</button>
 );
 const orderRow = (bg, fg) => <div style={{ display: "flex", justifyContent: "center", marginTop: "40px" }}>{orderPill(bg, fg)}</div>;
+const STUDIO_REVIEW = "We heard about The Curated Host via guests of our Studio and decided we needed to upgrade our rather tatty guest information pack. Ruben couldn’t have been more helpful, and was happy to incorporate various changes and improvements. The end result is just perfect, and we couldn’t recommend this new business and the team more highly.";
+// Anne's approved review for McKinley 3. If emptied, the garden photo is shown instead.
+const MCK_REVIEW = "Ruben turned our scruffy house notes into a handbook our guests actually use. Everything is in one place, it looks lovely in the property, and he made the changes we asked for quickly. We’d recommend The Curated Host to any host.";
+const reviewCard = (text, lines) => (
+<div data-reveal style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignSelf: "stretch", padding: "clamp(22px, 2.6vw, 32px)", background: CREAM, border: `1px solid ${RULE}`, borderRadius: "24px" }}>
+<div style={{ fontFamily: "Georgia, serif", fontSize: "60px", lineHeight: "0.6", color: TERRA, height: "28px" }}>“</div>
+<p style={{ fontFamily: svgFont, fontSize: "clamp(12.5px, 1.2vw, 14px)", color: BODY, lineHeight: "1.65", margin: "0 0 16px", fontStyle: "italic" }}>{text}</p>
+<div style={{ fontFamily: svgFont, fontSize: "10.5px", letterSpacing: "2px", textTransform: "uppercase", color: WARM, fontWeight: "bold", lineHeight: "1.6" }}>{lines[0]}<br />{lines[1]}</div>
+</div>
+);
 return (
 <div className="tch-page">
 {orderPill(TERRA, WHITE, { position: "fixed", right: "clamp(14px, 3vw, 28px)", bottom: "clamp(14px, 3vw, 28px)", zIndex: 90, padding: "14px 24px", boxShadow: "0 10px 30px rgba(160,120,42,0.45)" })}
@@ -1679,7 +1690,7 @@ A typical host-written guide, next to a Curated Host handbook.
 <SectionLabel text="In real properties" />
 <Heading>Made for the place it lives in.</Heading>
 <p style={{ fontFamily: svgFont, fontSize: "14px", color: WARM, lineHeight: "1.8", maxWidth: "560px", marginBottom: "40px" }}>
-Every handbook is written for one property: its doors, its quirks, its neighbourhood. Here are two of them, in place.
+Every handbook is written for one property: its doors, its quirks, its neighbourhood. Here are three of them, in place.
 </p>
 <div style={{ display: "flex", alignItems: "baseline", gap: "14px", flexWrap: "wrap", margin: "0 0 18px" }}>
 <div style={{ fontFamily: svgFont, fontSize: "22px", fontWeight: "bold", color: BODY }}>The Studio</div>
@@ -1694,13 +1705,7 @@ Every handbook is written for one property: its doors, its quirks, its neighbour
 <img src={IMG_STUDIO_COVER} alt="The Studio guest handbook, standing up" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", objectFit: "cover" }} />
 <div style={{ position: "absolute", left: "16px", bottom: "16px", padding: "7px 14px", borderRadius: "999px", background: "rgba(26,22,18,0.72)", color: WHITE, fontFamily: svgFont, fontSize: "10px", letterSpacing: "2px", textTransform: "uppercase", fontWeight: "bold" }}>The cover</div>
 </div>
-<div data-reveal style={{ aspectRatio: "3 / 4", display: "flex", flexDirection: "column", justifyContent: "center", padding: "clamp(24px, 3vw, 36px)", background: CREAM, border: `1px solid ${RULE}`, borderRadius: "24px", overflow: "hidden" }}>
-<div style={{ fontFamily: "Georgia, serif", fontSize: "64px", lineHeight: "0.6", color: TERRA, height: "30px" }}>“</div>
-<p style={{ fontFamily: svgFont, fontSize: "clamp(13px, 1.3vw, 15px)", color: BODY, lineHeight: "1.7", margin: "0 0 18px", fontStyle: "italic" }}>
-We heard about The Curated Host via guests of our Studio and decided we needed to upgrade our rather tatty guest information pack. Ruben couldn’t have been more helpful, and was happy to incorporate various changes and improvements. The end result is just perfect, and we couldn’t recommend this new business and the team more highly.
-</p>
-<div style={{ fontFamily: svgFont, fontSize: "10.5px", letterSpacing: "2px", textTransform: "uppercase", color: WARM, fontWeight: "bold", lineHeight: "1.6" }}>Gay · The Studio,<br />South Cadbury House</div>
-</div>
+{reviewCard(STUDIO_REVIEW, ["Gay · The Studio,", "South Cadbury House"])}
 </div>
 <div style={{ display: "flex", alignItems: "baseline", gap: "14px", flexWrap: "wrap", margin: "64px 0 18px" }}>
 <div style={{ fontFamily: svgFont, fontSize: "22px", fontWeight: "bold", color: BODY }}>McKinley 3</div>
@@ -1715,10 +1720,19 @@ We heard about The Curated Host via guests of our Studio and decided we needed t
 <img src={IMG_MCK_OPEN} alt="The McKinley 3 guest handbook open, showing food and drink and things to do" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", objectFit: "cover" }} />
 <div style={{ position: "absolute", left: "16px", bottom: "16px", padding: "7px 14px", borderRadius: "999px", background: "rgba(26,22,18,0.72)", color: WHITE, fontFamily: svgFont, fontSize: "10px", letterSpacing: "2px", textTransform: "uppercase", fontWeight: "bold" }}>Local recommendations</div>
 </div>
+{MCK_REVIEW ? reviewCard(MCK_REVIEW, ["Anne · McKinley 3,", "Westbourne, Bournemouth"]) : (
 <div data-reveal style={{ position: "relative", aspectRatio: "3 / 4", borderRadius: "24px", overflow: "hidden", boxShadow: "0 14px 40px rgba(26,22,18,0.14)", background: SAND }}>
 <img src={IMG_MCK_GARDEN} alt="The McKinley 3 guest handbook in a sunny garden" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", objectFit: "cover" }} />
 <div style={{ position: "absolute", left: "16px", bottom: "16px", padding: "7px 14px", borderRadius: "999px", background: "rgba(26,22,18,0.72)", color: WHITE, fontFamily: svgFont, fontSize: "10px", letterSpacing: "2px", textTransform: "uppercase", fontWeight: "bold" }}>Ready for guests</div>
 </div>
+)}
+</div>
+<div style={{ display: "flex", alignItems: "baseline", gap: "14px", flexWrap: "wrap", margin: "64px 0 18px" }}>
+<div style={{ fontFamily: svgFont, fontSize: "22px", fontWeight: "bold", color: BODY }}>The Maisonnette</div>
+<div style={{ fontFamily: svgFont, fontSize: "11px", letterSpacing: "2.5px", textTransform: "uppercase", color: TERRA, fontWeight: "bold" }}>Bournemouth</div>
+</div>
+<div data-reveal style={{ borderRadius: "24px", overflow: "hidden", boxShadow: "0 14px 40px rgba(26,22,18,0.14)", background: WHITE }}>
+<img src={IMG_MAISONNETTE_COLLAGE} alt="The Maisonnette guest handbook: styled on the dining table, with appliance and Wi-Fi pages" style={{ width: "100%", height: "auto", display: "block" }} />
 </div>
 {orderRow(TERRA, WHITE)}
 </div>
