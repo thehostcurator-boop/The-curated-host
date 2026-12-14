@@ -90,6 +90,9 @@ kw: "home start welcome superhost reviews thuis" },
 { title: "Property Management", page: "Property Management",
 blurb: "Airbnb co-hosting, services, pricing and where we operate",
 kw: "property management airbnb co-hosting cohosting services pricing fees commission essential full-service portfolio guest messaging revenue cleaning turnover maintenance netherlands uk europe usa us united states america where we operate how it works beheer verhuur vastgoed tarieven prijzen kosten schoonmaak onderhoud" },
+{ title: "Book Direct", page: "Book Direct",
+blurb: "Book our Bournemouth beachside stays directly",
+kw: "book direct stay bournemouth boscombe alum chine maisonette victorian retreat holiday accommodation airbnb booking" },
 { title: "Guest Handbooks", page: "Guest Handbooks",
 blurb: "Professionally designed guest handbooks for your property",
 kw: "guest handbook handbooks welcome book house manual qr code printed gasten handboek" },
@@ -189,12 +192,12 @@ return (
 );
 }
 function Nav({ page, setPage }) {
-const topLinks = ["Home", "About", "Millennicast", "Speaking"];
+const topLinks = ["Home", "Book Direct", "About", "Millennicast", "Speaking"];
 const pmLinks = ["Property Management", "Guest Handbooks", "Interior Design"];
 const [menuOpen, setMenuOpen] = useState(false);
 const [pmOpen, setPmOpen] = useState(false);
-const isMobile = useIsMobile();
 const width = useWidth();
+const isMobile = width < 1230;
 const pmRef = useRef(null);
 useEffect(() => {
 const h = (e) => {
@@ -207,8 +210,8 @@ const font = "'Futura','Century Gothic',sans-serif";
 const isPmActive = pmLinks.includes(page);
 const edge = "clamp(10px, 2vw, 28px)";
 const linkStyle = (active) => ({
-padding: "10px 8px", background: "transparent", border: "none", cursor: "pointer",
-fontFamily: font, fontSize: "clamp(12px, 1.2vw, 14px)", letterSpacing: "0.6px", textTransform: "uppercase",
+padding: "10px clamp(4px, 0.6vw, 8px)", background: "transparent", border: "none", cursor: "pointer",
+fontFamily: font, fontSize: "clamp(11px, 1.1vw, 14px)", letterSpacing: "0.6px", textTransform: "uppercase",
 color: active ? TERRA : BODY, fontWeight: active ? "bold" : "normal",
 whiteSpace: "nowrap", flexShrink: 0, display: "flex", alignItems: "center", gap: "5px",
 });
@@ -265,15 +268,16 @@ Property Management <span style={{ fontSize: "10px" }}>{pmOpen ? "▴" : "▾"}<
 </div>
 )}
 </div>
+<button onClick={() => setPage("Book Direct")} style={linkStyle(page === "Book Direct")}>Book Direct</button>
 <button onClick={() => setPage("About")} style={linkStyle(page === "About")}>About</button>
 <button onClick={() => setPage("Millennicast")} style={linkStyle(page === "Millennicast")}>Podcast</button>
 <button onClick={() => setPage("Speaking")} style={linkStyle(page === "Speaking")}>Speaking</button>
 <div style={{ marginLeft: "10px", marginRight: "8px" }}>
-<SearchBox setPage={setPage} mode={width >= 1200 ? "inline" : "icon"} />
+<SearchBox setPage={setPage} mode={width >= 1400 ? "inline" : "icon"} />
 </div>
 <button onClick={() => setPage("Contact")} style={{
-padding: "13px 24px", background: TERRA, border: "none", borderRadius: "999px", cursor: "pointer",
-fontFamily: font, fontSize: "13px", letterSpacing: "1px", textTransform: "uppercase",
+padding: width < 1150 ? "11px 16px" : "13px 24px", background: TERRA, border: "none", borderRadius: "999px", cursor: "pointer",
+fontFamily: font, fontSize: width < 1150 ? "11px" : "13px", letterSpacing: "1px", textTransform: "uppercase",
 color: WHITE, fontWeight: "bold", whiteSpace: "nowrap", flexShrink: 0,
 }}>Get In Touch</button>
 </div>
@@ -872,6 +876,104 @@ letterSpacing: "1.5px", textTransform: "uppercase", color: TERRA,
 }}>Get In Touch</button>
 </div>
 </div>
+</div>
+</div>
+);
+}
+function BookingWidget({ propertyId }) {
+const boxRef = useRef(null);
+useEffect(() => {
+const box = boxRef.current;
+if (!box) return;
+box.innerHTML = "";
+const sc = document.createElement("script");
+sc.src = "https://cdn.hsptb.com/direct-booking-widget/widget-loader.prod.js";
+sc.setAttribute("data-site-uuid", "a375e088-b45c-4f79-8aa7-cf031afa5512");
+sc.setAttribute("data-property-id", propertyId);
+sc.setAttribute("data-theme", "multi");
+box.appendChild(sc);
+return () => { box.innerHTML = ""; };
+}, [propertyId]);
+return <div ref={boxRef} style={{ minHeight: "120px" }} />;
+}
+function BookDirectPage({ setPage }) {
+const f = "'Futura','Century Gothic',sans-serif";
+const props = [
+{
+id: "2572319",
+name: "Cozy Maisonette by the Sea",
+area: "Boscombe, Bournemouth",
+image: "https://assets.hospitable.com/property_images/2572319/dJWdKCbq4uOdbKjcSWc9nDGabcrxBC9J7BZ3YYx2.jpg",
+blurb: "A homely two-floor maisonette in a converted Victorian house, with its own entrance, a private outside area and a parking space. Miles of sandy beach, the surf reef and the pier are close by.",
+facts: ["Sleeps 3", "1 bedroom · king bed", "Private parking", "Fast fibre WiFi", "Check-in 3pm · out 11am"],
+},
+{
+id: "2572320",
+name: "Victorian Retreat, Alum Chine",
+area: "Alum Chine, Bournemouth",
+image: "https://assets.hospitable.com/property_images/2572320/jkL8t0TkaOLnYfc7Hrm24XcJMH7ZD08HUAI4nFMB.jpg",
+blurb: "A peaceful ground-floor apartment in a restored Victorian house, with high ceilings, a quiet garden and a private woodland path down to the sandy beach, about five minutes away on foot.",
+facts: ["Sleeps 3", "1 bedroom · super king bed", "Off-road parking", "Private garden", "Check-in 3pm · out 10am"],
+},
+];
+const perks = [
+{ t: "Best price", d: "Book direct with the people who run the property, with no platform service fees added on top." },
+{ t: "A real host", d: "Questions before or during your stay go straight to us, not to a call centre." },
+{ t: "Curated stays", d: "The same standard as our Airbnb Superhost listings, including a printed guest handbook in every property." },
+];
+return (
+<div className="tch-page">
+<div style={{ padding: "80px 10% 56px", background: CREAM, borderBottom: `1px solid ${RULE}` }}>
+<div style={{ maxWidth: "820px", margin: "0 auto", textAlign: "center" }}>
+<SectionLabel text="Book Direct" />
+<Heading center>Stay with The Curated Host.</Heading>
+<p style={{ fontFamily: f, fontSize: "15px", color: WARM, lineHeight: "1.8", maxWidth: "620px", margin: "0 auto" }}>
+Two beachside homes in Bournemouth, run by us. Check availability, see the price for your dates and book
+directly below.
+</p>
+</div>
+</div>
+<div style={{ padding: "clamp(32px, 5vw, 56px) clamp(20px, 8%, 10%)", background: WHITE }}>
+<div style={{ maxWidth: "900px", margin: "0 auto", display: "flex", gap: "16px", flexWrap: "wrap" }}>
+{perks.map((p, i) => (
+<div key={i} data-reveal style={{ flex: "1 1 220px", padding: "22px 24px", background: CREAM, border: `1px solid ${RULE}`, borderRadius: "24px" }}>
+<div style={{ fontFamily: f, fontSize: "14px", fontWeight: "bold", color: BODY, marginBottom: "8px" }}>{p.t}</div>
+<div style={{ fontFamily: f, fontSize: "13px", color: WARM, lineHeight: "1.7" }}>{p.d}</div>
+</div>
+))}
+</div>
+</div>
+{props.map((p, i) => (
+<div key={p.id} id={"stay-" + p.id} style={{ padding: "clamp(40px, 6vw, 72px) clamp(20px, 8%, 10%)", background: i % 2 === 0 ? SAND : WHITE }}>
+<div style={{ maxWidth: "980px", margin: "0 auto" }}>
+<div style={{ display: "flex", gap: "36px", flexWrap: "wrap", alignItems: "center", marginBottom: "32px" }}>
+<img src={p.image} alt={p.name} style={{ flex: "1 1 340px", minWidth: 0, maxWidth: "100%", width: "100%", aspectRatio: "4 / 3",
+objectFit: "cover", borderRadius: "24px", border: `1px solid ${RULE}`, display: "block" }} />
+<div style={{ flex: "1 1 340px", minWidth: 0 }}>
+<SectionLabel text={p.area} />
+<Heading>{p.name}</Heading>
+<p style={{ fontFamily: f, fontSize: "14px", color: BODY, lineHeight: "1.85", marginBottom: "20px" }}>{p.blurb}</p>
+<div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+{p.facts.map((x, j) => (
+<span key={j} style={{ padding: "6px 14px", background: WHITE, border: `1px solid ${RULE}`, borderRadius: "999px",
+fontFamily: f, fontSize: "11px", color: WARM, letterSpacing: "0.5px" }}>{x}</span>
+))}
+</div>
+</div>
+</div>
+<div style={{ background: WHITE, border: `1px solid ${RULE}`, borderRadius: "24px", padding: "clamp(16px, 3vw, 28px)" }}>
+<div style={{ fontFamily: f, fontSize: "11px", color: TERRA, letterSpacing: "2px", textTransform: "uppercase", fontWeight: "bold", marginBottom: "14px" }}>Check availability &amp; book</div>
+<BookingWidget propertyId={p.id} />
+</div>
+</div>
+</div>
+))}
+<div style={{ padding: "clamp(40px, 6vw, 72px) clamp(20px, 8%, 10%)", background: DARK, textAlign: "center" }}>
+<Heading light center>Questions before you book?</Heading>
+<p style={{ fontFamily: f, fontSize: "14px", color: "rgba(255,255,255,0.6)", marginBottom: "32px", maxWidth: "480px", marginLeft: "auto", marginRight: "auto" }}>
+Longer stay, a special occasion or something to check? Just ask.
+</p>
+<FormBtn text="Get In Touch" setPage={setPage} />
 </div>
 </div>
 );
@@ -1956,7 +2058,7 @@ defines the experience they take away.
 <div style={{ flex: "0 1 160px" }}>
 <div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "10px", color:
 WARM, letterSpacing: "2px", textTransform: "uppercase", marginBottom: "16px" }}>Pages</div>
-{["Home","Property Management","Guest Handbooks","Interior Design","Speaking","About","Millennicast","Contact"].map(l => (
+{["Home","Book Direct","Property Management","Guest Handbooks","Interior Design","Speaking","About","Millennicast","Contact"].map(l => (
 <div key={l} onClick={() => setPage(l)} style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "12px", color: "rgba(255,255,255,0.5)", marginBottom: "10px",
 cursor: "pointer" }}>{l}</div>
 ))}
@@ -2108,6 +2210,7 @@ return (
 && <HomePage setPage={changePage} />}
 {page === "About" && <AboutPage setPage={changePage} />}
 {page === "Speaking" && <EngagementsPage setPage={changePage} />}
+{page === "Book Direct" && <BookDirectPage setPage={changePage} />}
 {page === "Millennicast" && <MillennicastPage setPage={changePage} />}
 {page === "Property Management" && <PropertyManagementPage setPage={changePage} />}
 {page === "Guest Handbooks" && <GuestHandbooksPage setPage={changePage} />}
