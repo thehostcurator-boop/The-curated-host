@@ -70,7 +70,7 @@ strokeLinecap="round"/>
 <div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: big ? "23px" : "16px", fontWeight:
 "bold", color: light ? WHITE : TERRA, letterSpacing: "0.5px" }}>The Curated Host</div>
 <div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: big ? "11px" : "9px", color: light ?
-"rgba(255,255,255,0.6)" : WARM, letterSpacing: "2.5px", textTransform: "uppercase" }}>Property Management</div>
+"rgba(255,255,255,0.6)" : WARM, letterSpacing: big ? "2.5px" : "1.6px", textTransform: "uppercase" }}><span className="tch-sub-full">AI-Powered Property Management</span><span className="tch-sub-short">AI-Powered Management</span></div>
 </div>
 </div>
 );
@@ -617,7 +617,10 @@ padding: "80px 10% 80px", position: "relative", overflow: "hidden",
 <div style={{ flex: "1 1 420px", minWidth: 0 }}>
 <div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "10px", color:
 WARM, letterSpacing: "3px", textTransform: "uppercase", marginBottom: "24px" }}>
-Technology-Led Property Management
+<span className="tch-pillbtn" style={{ display: "inline-flex", alignItems: "center", gap: "10px", padding: "9px 18px 9px 14px", background: "rgba(160,120,42,0.16)", border: "1px solid rgba(160,120,42,0.55)", color: "#E6C77A", fontWeight: "bold", letterSpacing: "2px", fontSize: "11px" }}>
+<span style={{ width: "8px", height: "8px", borderRadius: "50%", background: TERRA, display: "inline-block", animation: "tchPulse 2s infinite" }} />
+AI-powered property management
+</span>
 </div>
 <h1 style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "clamp(32px, 5vw, 52px)",
 fontWeight: "bold", color: WHITE, lineHeight: "1.1", margin: "0 0 24px" }}>
@@ -632,6 +635,11 @@ scheduling to pricing and reporting, so your property is always responsive and
 consistent, with a real person accountable behind it. Run by an Airbnb Superhost
 managing properties across the Netherlands & UK, with remote support in the U.S.
 </p>
+<div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "32px" }}>
+{["AI-assisted guest messaging", "Automated turnovers", "Live reporting"].map(t => (
+<span key={t} className="tch-pillbtn" style={{ padding: "7px 14px", border: "1px solid rgba(255,255,255,0.22)", color: "rgba(255,255,255,0.8)", fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "11px", letterSpacing: "0.5px", background: "rgba(255,255,255,0.05)" }}>{t}</span>
+))}
+</div>
 <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "center" }}>
 <FormBtn text="Get a Free Property Assessment" setPage={setPage} trackConversion />
 <button onClick={() => setPage("Property Management")} style={{
@@ -651,6 +659,10 @@ color: "rgba(255,255,255,0.7)",
 <div style={{ flex: "1 1 380px", minWidth: "280px" }}>
 <div style={{ position: "relative", borderRadius: "2px", overflow: "hidden", border: `1px solid rgba(255,255,255,0.15)`, aspectRatio: "4 / 3" }}>
 <PropertyIcon />
+<div className="tch-pillbtn" style={{ position: "absolute", top: "14px", right: "14px", display: "flex", alignItems: "center", gap: "8px", padding: "9px 16px", background: "rgba(250,247,242,0.96)", boxShadow: "0 4px 18px rgba(0,0,0,0.25)", fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "11px", fontWeight: "bold", letterSpacing: "1.2px", textTransform: "uppercase", color: TERRA }}>
+<span style={{ width: "8px", height: "8px", borderRadius: "50%", background: TERRA, display: "inline-block", animation: "tchPulse 2s infinite" }} />
+AI at work
+</div>
 </div>
 <div style={{ display: "flex", gap: "12px", marginTop: "16px" }}>
 <div style={{ flex: 1, padding: "16px 20px", background: "rgba(255,255,255,0.06)",
@@ -2394,7 +2406,7 @@ England and Wales, company number 17431364.</div>
 </div>
 
 <div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "10px", color:
-"rgba(255,255,255,0.25)", letterSpacing: "1px" }}>Property Management · Speaking · Europe & U.S.</div>
+"rgba(255,255,255,0.25)", letterSpacing: "1px" }}>AI-Powered Property Management · Speaking · Europe & U.S.</div>
 </div>
 </footer>
 );
@@ -2420,6 +2432,8 @@ const GLOBAL_CSS = `
 .tch-values{grid-template-columns:1fr}
 .tch-values > div:nth-child(5){width:auto}
 }
+.tch-sub-short{display:none}@media (max-width:600px){.tch-sub-full{display:none}.tch-sub-short{display:inline}}
+@keyframes tchPulse{0%{box-shadow:0 0 0 0 rgba(160,120,42,0.55)}70%{box-shadow:0 0 0 9px rgba(160,120,42,0)}100%{box-shadow:0 0 0 0 rgba(160,120,42,0)}}
 @keyframes tchBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 .tch-pillbtn{border-radius:999px}
 .tch-reveal{opacity:0;translate:0 56px;transition:opacity .5s ease,translate .5s cubic-bezier(.16,.8,.2,1),scale .5s cubic-bezier(.16,.8,.2,1)}
