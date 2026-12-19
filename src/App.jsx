@@ -659,10 +659,6 @@ color: "rgba(255,255,255,0.7)",
 <div style={{ flex: "1 1 380px", minWidth: "280px" }}>
 <div style={{ position: "relative", borderRadius: "2px", overflow: "hidden", border: `1px solid rgba(255,255,255,0.15)`, aspectRatio: "4 / 3" }}>
 <PropertyIcon />
-<div className="tch-pillbtn" style={{ position: "absolute", top: "14px", right: "14px", display: "flex", alignItems: "center", gap: "8px", padding: "9px 16px", background: "rgba(250,247,242,0.96)", boxShadow: "0 4px 18px rgba(0,0,0,0.25)", fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "11px", fontWeight: "bold", letterSpacing: "1.2px", textTransform: "uppercase", color: TERRA }}>
-<span style={{ width: "8px", height: "8px", borderRadius: "50%", background: TERRA, display: "inline-block", animation: "tchPulse 2s infinite" }} />
-AI at work
-</div>
 </div>
 <div style={{ display: "flex", gap: "12px", marginTop: "16px" }}>
 <div style={{ flex: 1, padding: "16px 20px", background: "rgba(255,255,255,0.06)",
@@ -685,6 +681,31 @@ marginTop: "4px" }}>Airbnb Status</div>
 <div style={{ marginTop: "12px" }}>
 <RegionBadge variant="dark" full label="Netherlands, UK & U.S." sub="Where we operate" />
 </div>
+</div>
+</div>
+</div>
+
+{/* Seen one of our handbooks? */}
+<div id="handbook-reader" style={{ padding: "clamp(48px, 7vw, 88px) clamp(20px, 8%, 10%)", background: CREAM, scrollMarginTop: "110px" }}>
+<div style={{ maxWidth: "1100px", margin: "0 auto", display: "flex", gap: "clamp(28px, 5vw, 64px)", alignItems: "center", flexWrap: "wrap" }}>
+<div data-reveal style={{ flex: "1 1 340px", minWidth: 0 }}>
+<img src={IMG_COVER_FLATLAY} alt="A Curated Host guest handbook, laminated A5 booklet" loading="lazy" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "24px", display: "block", boxShadow: "0 6px 30px rgba(0,0,0,0.10)" }} />
+</div>
+<div style={{ flex: "1 1 360px", minWidth: 0 }}>
+<SectionLabel text="Guest Handbooks" />
+<Heading>Seen one of our handbooks?</Heading>
+<p style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "14px", color: WARM, lineHeight: "1.8", marginBottom: "24px", maxWidth: "460px" }}>
+The booklet in your stay was made by The Curated Host. We design and print bespoke guest handbooks for hosts, so everything guests need is in one beautiful place.
+</p>
+<div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "28px" }}>
+{[["1", "Scan the QR code on the back of the booklet, or start below"], ["2", "Fill in a short form about your property"], ["3", "We design, print and send your handbook"]].map(([n, t]) => (
+<div key={n} style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+<span style={{ flex: "0 0 30px", height: "30px", borderRadius: "50%", background: TERRA, color: WHITE, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "13px", fontWeight: "bold" }}>{n}</span>
+<span style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "14px", color: BODY, lineHeight: "1.5" }}>{t}</span>
+</div>
+))}
+</div>
+<button className="tch-pillbtn" onClick={() => setPage("Guest Handbooks")} style={{ padding: "14px 30px", background: TERRA, border: "none", cursor: "pointer", fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "11px", letterSpacing: "1.5px", textTransform: "uppercase", color: WHITE, fontWeight: "bold" }}>Get a handbook for your property →</button>
 </div>
 </div>
 </div>
@@ -2494,6 +2515,14 @@ if (window.location.hash === "#book") return "Book Direct";
 return "Home";
 });
 useScrollReveal(page);
+useEffect(() => {
+try {
+const q = new URLSearchParams(window.location.search);
+if (q.get("from") === "handbook") {
+setTimeout(() => { const el = document.getElementById("handbook-reader"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 900);
+}
+} catch (e) {}
+}, []);
 const changePage = (p) => {
 setPage(p);
 try {
