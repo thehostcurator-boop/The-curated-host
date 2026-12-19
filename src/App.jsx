@@ -89,7 +89,7 @@ const SEARCH_INDEX = [
 kw: "home start welcome superhost reviews thuis" },
 { title: "Property Management", page: "Property Management",
 blurb: "Airbnb co-hosting, services, pricing and where we operate",
-kw: "property management airbnb co-hosting cohosting services pricing fees commission essential full-service portfolio guest messaging revenue cleaning turnover maintenance netherlands uk europe usa us united states america where we operate how it works beheer verhuur vastgoed tarieven prijzen kosten schoonmaak onderhoud" },
+kw: "property management automation automated ai technology hospitable smart tech-led airbnb co-hosting cohosting services pricing fees commission essential full-service portfolio guest messaging revenue cleaning turnover maintenance netherlands uk europe usa us united states america where we operate how it works beheer verhuur vastgoed tarieven prijzen kosten schoonmaak onderhoud" },
 { title: "Book Direct", page: "Book Direct",
 blurb: "Book our homes directly",
 kw: "book direct stay bournemouth boscombe alum chine maisonette victorian retreat holiday accommodation airbnb booking" },
@@ -617,19 +617,20 @@ padding: "80px 10% 80px", position: "relative", overflow: "hidden",
 <div style={{ flex: "1 1 420px", minWidth: 0 }}>
 <div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "10px", color:
 WARM, letterSpacing: "3px", textTransform: "uppercase", marginBottom: "24px" }}>
-Property Management · Airbnb Co-Hosting
+Technology-Led Property Management
 </div>
 <h1 style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "clamp(32px, 5vw, 52px)",
 fontWeight: "bold", color: WHITE, lineHeight: "1.1", margin: "0 0 24px" }}>
 Your property,
-<br /><span style={{ color: TERRA }}>managed like</span><br />it's our own.
+<br /><span style={{ color: TERRA }}>run on automation,</span><br />cared for by us.
 </h1>
 <p style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "15px", color:
 "rgba(255,255,255,0.6)", lineHeight: "1.8", marginBottom: "40px", maxWidth: "440px" }}>
-The Curated Host manages short and long-term rental properties for Airbnb hosts —
-guest messaging, pricing and revenue management, cleaning and turnover coordination,
-and maintenance coordination — run by an Airbnb Superhost already managing properties
-across the Netherlands & UK, with remote support for hosts in the U.S.
+The Curated Host is a technology-led property management company for short and
+long-term rentals. We run operations on Hospitable and AI, from guest messaging and
+scheduling to pricing and reporting, so your property is always responsive and
+consistent, with a real person accountable behind it. Run by an Airbnb Superhost
+managing properties across the Netherlands & UK, with remote support in the U.S.
 </p>
 <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "center" }}>
 <FormBtn text="Get a Free Property Assessment" setPage={setPage} trackConversion />
@@ -703,6 +704,34 @@ Homes we run ourselves, to the same standard as the properties we manage for oth
 </div>
 </div>
 
+{/* How we run it */}
+<div style={{ padding: "clamp(56px, 8vw, 100px) clamp(20px, 8%, 10%)", background: DARK }}>
+<div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+<SectionLabel text="How we run it" />
+<Heading light>Automation does the routine. People handle what matters.</Heading>
+<p style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "14px", color: "rgba(255,255,255,0.6)", lineHeight: "1.8", marginBottom: "40px", maxWidth: "620px" }}>
+Most property management runs on one person's phone and memory. Ours runs on systems, so nothing slips, nothing waits and you can see what's happening from anywhere.
+</p>
+<div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
+{[
+{ n: "01", title: "Always-on guest communication", desc: "Automated messages and AI-assisted replies mean guests hear back quickly, at any hour, in a consistent and welcoming voice." },
+{ n: "02", title: "Operations that run themselves", desc: "Each booking triggers cleaning, turnover and check-in tasks automatically, so nothing depends on memory or a chain of messages." },
+{ n: "03", title: "Decisions backed by data", desc: "Pricing, occupancy and performance tracked in one place, with clear reporting you can read in minutes." },
+{ n: "04", title: "A real person, always accountable", desc: "Technology handles the repetitive work. We review the detail, handle the exceptions and stay a message away." },
+].map((c, i) => (
+<div key={i} data-reveal style={{ flex: "1 1 220px", boxSizing: "border-box", padding: "30px 26px", background: "rgba(255,255,255,0.05)", borderRadius: "18px", border: "1px solid rgba(255,255,255,0.08)" }}>
+<div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "12px", letterSpacing: "2px", color: TERRA, fontWeight: "bold", marginBottom: "16px" }}>{c.n}</div>
+<div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "15px", fontWeight: "bold", color: WHITE, marginBottom: "10px", lineHeight: "1.35" }}>{c.title}</div>
+<div style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "13px", color: "rgba(255,255,255,0.55)", lineHeight: "1.65" }}>{c.desc}</div>
+</div>
+))}
+</div>
+<div style={{ marginTop: "36px" }}>
+<button onClick={() => setPage("Property Management")} style={{ padding: "12px 28px", background: "transparent", border: "1px solid rgba(255,255,255,0.3)", borderRadius: "2px", cursor: "pointer", fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "11px", letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(255,255,255,0.8)" }}>See how it works →</button>
+</div>
+</div>
+</div>
+
 {/* Services */}
 <div style={{ padding: "clamp(48px, 8vw, 96px) clamp(20px, 8%, 10%)", background: CREAM }}>
 <div style={{ maxWidth: "900px", margin: "0 auto" }}>
@@ -715,11 +744,11 @@ income without the admin.
 </p>
 <div style={{ display: "flex", gap: "20px", flexWrap: "wrap", justifyContent: "center" }}>
 {[
-{ title: "Guest Messaging", desc: "Enquiries and in-stay support, handled promptly day or night.",
+{ title: "Guest Messaging", desc: "Enquiries and in-stay support, answered fast at any hour: automated for speed, personal where it counts.",
 icon: <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={TERRA} strokeWidth="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> },
 { title: "Pricing & Revenue", desc: "Dynamic pricing that keeps occupancy and revenue optimised.",
 icon: <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={TERRA} strokeWidth="1.8"><path d="M3 3v18h18"/><path d="M18 9l-5 5-3-3-5 5"/></svg> },
-{ title: "Cleaning & Turnover", desc: "Every arrival spotless and on time, guest after guest.",
+{ title: "Cleaning & Turnover", desc: "Scheduled automatically from each booking, so every arrival is spotless and on time.",
 icon: <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={TERRA} strokeWidth="1.8"><path d="M20 6L9 17l-5-5"/></svg> },
 { title: "Maintenance", desc: "Repairs organised and followed through before they become complaints.",
 icon: <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={TERRA} strokeWidth="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> },
@@ -865,7 +894,8 @@ lineHeight: "1.65", margin: 0 }}>{item.desc}</p>
 BODY, lineHeight: "1.9", marginBottom: "24px" }}>
 We manage short and long-term rental properties for Airbnb hosts — guest
 messaging, pricing and revenue management, cleaning and turnover coordination,
-and maintenance coordination.
+and maintenance coordination — with automation and AI doing the routine work so
+that people can focus on the details that matter.
 </p>
 <p style={{ fontFamily: svgFont, fontSize: "15px", color:
 BODY, lineHeight: "1.9", marginBottom: "24px" }}>
@@ -1196,6 +1226,7 @@ const f = "'Futura','Century Gothic',sans-serif";
 const topics = [
 { title: "Short-term rental & property", desc: "What it takes to run Airbnb properties well, from guest experience and pricing to building a reliable local team." },
 { title: "Hosting & the guest experience", desc: "How small details, clear communication and a well-run arrival turn a stay into a five-star review." },
+{ title: "Running a property business with automation and AI", desc: "How short-term rental operations can run on software and AI without losing the personal touch." },
 { title: "Building a business across borders", desc: "Starting and growing a property business across the Netherlands, the UK and the U.S., drawing on law, technology and entrepreneurship." },
 ];
 const past = [
@@ -1581,8 +1612,8 @@ More income.<br /><span style={{ color: TERRA }}>Less hassle.</span>
 </h1>
 <p style={{ fontFamily: svgFont, fontSize: "14px", color:
 WARM, lineHeight: "1.8", marginBottom: "28px", maxWidth: "440px" }}>
-Boutique short-term rental management for property owners who want more from their
-investment and less from their to-do list.
+Technology-led rental management for property owners who want more from their
+investment and less from their to-do list, with systems that never sleep and a person who is always accountable.
 </p>
 <div style={{ display: "flex", gap: "24px", flexWrap: "wrap", marginBottom: "18px" }}>
 {[
@@ -1634,11 +1665,11 @@ color: "rgba(255,255,255,0.65)", lineHeight: "1.65" }}>Hands-on in the Netherlan
 <Heading>Four services. Full peace of mind.</Heading>
 <div style={{ display: "flex", gap: "20px", flexWrap: "wrap", justifyContent: "center", marginTop: "40px" }}>
 {[
-{ title: "Guest Messaging", desc: "Every message answered promptly, day or night.",
+{ title: "Guest Messaging", desc: "Every message answered promptly, day or night, through automation and AI-assisted replies.",
 icon: <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={TERRA} strokeWidth="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> },
 { title: "Pricing & Revenue", desc: "Dynamic pricing that keeps revenue optimised.",
 icon: <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={TERRA} strokeWidth="1.8"><path d="M3 3v18h18"/><path d="M18 9l-5 5-3-3-5 5"/></svg> },
-{ title: "Cleaning & Turnover", desc: "Every arrival spotless and on time.",
+{ title: "Cleaning & Turnover", desc: "Tasks scheduled automatically from every booking.",
 icon: <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={TERRA} strokeWidth="1.8"><path d="M20 6L9 17l-5-5"/></svg> },
 { title: "Maintenance", desc: "Repairs resolved before they become complaints.",
 icon: <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={TERRA} strokeWidth="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> },
@@ -1658,6 +1689,35 @@ WARM, lineHeight: "1.6" }}>{item.desc}</div>
 </div>
 </div>
 </div>
+{/* Our systems */}
+<div style={{ padding: "clamp(48px, 8vw, 96px) clamp(20px, 8%, 10%)", background: CREAM }}>
+<div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+<SectionLabel text="Our approach" />
+<Heading>Built on technology, run by people.</Heading>
+<p style={{ fontFamily: svgFont, fontSize: "14px", color: WARM, lineHeight: "1.8", marginBottom: "36px", maxWidth: "640px" }}>
+We combine specialist short-term rental software with AI to run the day-to-day, which means faster responses, fewer mistakes and a business that doesn't depend on one person's phone.
+</p>
+<div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
+{[
+{ title: "One connected platform", desc: "We run your listing on Hospitable, with one inbox, one calendar and one set of automations across Airbnb, Booking.com, Vrbo and direct bookings." },
+{ title: "AI-assisted communication", desc: "AI helps us draft clear, warm replies, summarise guest threads and keep every message consistent. Everything guest-facing stays under human oversight." },
+{ title: "Automated operations", desc: "Bookings trigger check-in messages, cleaning schedules and task lists automatically, so turnovers happen on time without chasing." },
+{ title: "Transparent reporting", desc: "Occupancy, income and performance in one place, with a clear monthly summary so you always know where you stand." },
+].map((c, i) => (
+<div key={i} data-reveal style={{ flex: "1 1 220px", boxSizing: "border-box", padding: "30px 26px", background: WHITE, borderRadius: "16px", boxShadow: "0 2px 20px rgba(0,0,0,0.05)" }}>
+<div style={{ fontFamily: svgFont, fontSize: "14px", fontWeight: "bold", color: BODY, marginBottom: "10px", letterSpacing: "0.5px", textTransform: "uppercase" }}>{c.title}</div>
+<div style={{ fontFamily: svgFont, fontSize: "13px", color: WARM, lineHeight: "1.65" }}>{c.desc}</div>
+</div>
+))}
+</div>
+<div data-reveal style={{ marginTop: "28px", padding: "32px", background: SAND, borderRadius: "20px" }}>
+<div style={{ fontFamily: svgFont, fontSize: "11px", letterSpacing: "2px", textTransform: "uppercase", color: TERRA, fontWeight: "bold", marginBottom: "10px" }}>Ideal for owners who aren't on site</div>
+<div style={{ fontFamily: svgFont, fontSize: "14px", color: BODY, lineHeight: "1.8", maxWidth: "760px" }}>
+Live abroad, split your time or hold a property alongside a busy life? Because our operations run on shared systems, you get visibility and peace of mind wherever you are, without relying on someone nearby to hold it all together.
+</div>
+</div>
+</div>
+</div>
 {/* How it works */}
 <div style={{ padding: "clamp(48px, 8vw, 96px) clamp(20px, 8%, 10%)", background: DARK }}>
 <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
@@ -1667,7 +1727,7 @@ WARM, lineHeight: "1.6" }}>{item.desc}</div>
 {[
 { step: "01", title: "Free Assessment", desc: "What's possible, honestly." },
 { step: "02", title: "Agreement", desc: "Clear terms, no small print." },
-{ step: "03", title: "Onboarding", desc: "Live within days." },
+{ step: "03", title: "Onboarding", desc: "We connect your listing to our systems and go live within days." },
 { step: "04", title: "Monthly Reporting", desc: "Performance, at a glance." },
 ].map((s, i) => (
 <div key={i} data-reveal style={{ flex: "1 1 240px", padding: "32px 28px", background:
