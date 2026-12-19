@@ -597,14 +597,14 @@ overflow: "hidden" }}>
 <img src={IMG_BOURNEMOUTH_HUTS_BANNER} alt="Beach huts on the UK coast"
 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
 </div>
-{/* Book direct band */}
+{/* Guest handbook band */}
 <div style={{ background: CREAM, borderBottom: `1px solid ${RULE}`, padding: "clamp(14px, 2vw, 20px) clamp(16px, 4%, 40px)",
 display: "flex", alignItems: "center", justifyContent: "center", gap: "clamp(10px, 2vw, 24px)", flexWrap: "wrap", textAlign: "center" }}>
 <span style={{ fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "clamp(12px, 1.4vw, 14px)", color: BODY, letterSpacing: "0.3px" }}>
-<span style={{ color: TERRA, fontWeight: "bold", letterSpacing: "2px", textTransform: "uppercase", fontSize: "11px", marginRight: "12px" }}>Book Direct</span>
-Book one of our homes directly, no middleman.</span>
-<button className="tch-pillbtn" onClick={() => setPage("Book Direct")} style={{ padding: "10px 24px", background: TERRA, border: "none", cursor: "pointer",
-fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "11px", letterSpacing: "1.5px", textTransform: "uppercase", color: WHITE, fontWeight: "bold", whiteSpace: "nowrap" }}>Check availability →</button>
+<span style={{ color: TERRA, fontWeight: "bold", letterSpacing: "2px", textTransform: "uppercase", fontSize: "11px", marginRight: "12px" }}>Guest Handbooks</span>
+Seen one of our guest booklets? Get one for your property.</span>
+<button className="tch-pillbtn" onClick={() => setPage("Guest Handbooks")} style={{ padding: "10px 24px", background: TERRA, border: "none", cursor: "pointer",
+fontFamily: "'Futura','Century Gothic',sans-serif", fontSize: "11px", letterSpacing: "1.5px", textTransform: "uppercase", color: WHITE, fontWeight: "bold", whiteSpace: "nowrap" }}>Get your handbook →</button>
 </div>
 {/* Hero */}
 <div style={{
